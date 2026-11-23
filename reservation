@@ -1,0 +1,13 @@
+CREATE TABLE reservation (
+    booking_number INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id    INT NOT NULL,
+    flight_code    VARCHAR(10) NOT NULL,
+    booking_date   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    seat_code      VARCHAR(3) NOT NULL,
+    travel_class   ENUM('Economy','Business','First') NOT NULL,
+    cost           DECIMAL(10,2) NOT NULL,
+    payment_status ENUM('Paid','Pending','Refunded') NOT NULL DEFAULT 'Pending',
+    booking_status ENUM('Confirmed','Cancelled') NOT NULL DEFAULT 'Confirmed',
+    FOREIGN KEY (customer_id) REFERENCES customer_records(customer_id),
+    FOREIGN KEY (flight_code) REFERENCES flight_records(flight_code)
+);
