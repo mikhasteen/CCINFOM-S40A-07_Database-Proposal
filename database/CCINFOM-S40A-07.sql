@@ -41,6 +41,7 @@ VALUES
   ('AA', 'American Airlines',    'North America', '+12125550105',  'support@aa.example.com', 950,  'Active'),
   ('QF', 'Qantas',               'Oceania',       '+61255550106',  'support@qf.example.com', NULL, 'Inactive');
 UNLOCK TABLES;
+
 -- done by Amanda Go
 --
 -- Table structure for table `CUSTOMER`
