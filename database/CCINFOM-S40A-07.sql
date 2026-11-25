@@ -30,6 +30,7 @@ CREATE TABLE AIRLINE (
   PRIMARY KEY (airline_code)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
+LOCK TABLES `AIRLINE` WRITE;
 INSERT INTO AIRLINE
   (airline_code, airline_name, continent, contact_no, support_email, fleet_size, status)
 VALUES
@@ -39,7 +40,7 @@ VALUES
   ('SQ', 'Singapore Airlines',   'Asia',          '+6565550104',   'support@sq.example.com', 140,  'Active'),
   ('AA', 'American Airlines',    'North America', '+12125550105',  'support@aa.example.com', 950,  'Active'),
   ('QF', 'Qantas',               'Oceania',       '+61255550106',  'support@qf.example.com', NULL, 'Inactive');
-
+UNLOCK TABLES;
 -- done by Amanda Go
 --
 -- Table structure for table `CUSTOMER`
@@ -94,18 +95,19 @@ DROP TABLE IF EXISTS FLIGHT;
 CREATE TABLE FLIGHT (
   flight_code 	VARCHAR(10) NOT NULL,
   airline_code 	VARCHAR(10) NOT NULL,
-  origin 		CHAR(3) NOT NULL,
+  origin 		    CHAR(3) NOT NULL,
   destination 	CHAR(3) NOT NULL,
-  departure 	DATETIME NOT NULL,
-  arrival 		DATETIME NOT NULL,
-  base_fare 	DECIMAL(10, 2) NOT NULL,
-  status 		ENUM('Scheduled', 'Delayed', 'Cancelled', 'Completed') NOT NULL DEFAULT 'Scheduled',
-  capacity 		INT NOT NULL DEFAULT 100,
+  departure 	  DATETIME NOT NULL,
+  arrival 		  DATETIME NOT NULL,
+  base_fare 	  DECIMAL(10, 2) NOT NULL,
+  status 		    ENUM('Scheduled', 'Delayed', 'Cancelled', 'Completed') NOT NULL DEFAULT 'Scheduled',
+  capacity 		  INT NOT NULL DEFAULT 100,
   
   PRIMARY KEY (flight_code),
   
-  KEY FK001_flight_idx (airline_code),
-  CONSTRAINT FK001_flight_idx FOREIGN KEY (airline_code) REFERENCES airline (airline_code)
+  -- KEY FK001_flight_idx (airline_code),
+  -- CONSTRAINT FK001_flight_idx 
+  FOREIGN KEY (airline_code) REFERENCES AIRLINE (airline_code)
   
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -117,15 +119,15 @@ CREATE TABLE FLIGHT (
 LOCK TABLES FLIGHT WRITE;
 /*!40000 ALTER TABLE FLIGHT DISABLE KEYS */;
 INSERT INTO FLIGHT VALUES ('PR-8709', 'PR', 'MNL', 'DGT', '2026-12-10 8:30:00', '2026-12-10 10:00:00', 2100, 'Scheduled', DEFAULT),
-						  ('5J-7150', '5J', 'BCD', 'PPS', '2026-12-12 9:30:00', '2026-12-12 12:30:00', 3800, 'Completed', DEFAULT),
-						  ('Z2-2305', 'Z2', 'DVO', 'ZAM', '2026-12-14 10:30:00', '2026-12-14 11:40:00', 2600, 'Delayed', DEFAULT),
-						  ('PR-9817', 'PR', 'MNL', 'CEB', '2026-12-15 11:45:00', '2026-12-15 12:05:00', 1900, 'Delayed', DEFAULT),
-						  ('5J-1734', '5J', 'DRP', 'DVO', '2026-12-17 12:15:00', '2026-12-17 15:50:00', 4000, 'Completed', DEFAULT),
-						  ('Z2-2271', 'Z2', 'DGT', 'CGY', '2026-12-20 13:30:00', '2026-12-20 16:20:00', 3800, 'Scheduled', DEFAULT),
-						  ('Z2-5185', 'Z2', 'MNL', 'ILO', '2026-12-20 14:45:00', '2026-12-20 15:00:00', 2000, 'Cancelled', DEFAULT),
-						  ('PR-3145', 'PR', 'MNL', 'DRP', '2026-12-27 15:00:00', '2026-12-27 16:10:00', 1800, 'Scheduled', DEFAULT),
-						  ('5J-5072', '5J', 'ILO', 'TAC', '2027-01-11 16:30:00', '2027-01-11 17:55:00', 2500, 'Delayed', DEFAULT),
-						  ('Z2-0208', 'Z2', 'MNL', 'BCD', '2027-01-13 17:15:00', '2027-01-13 18:30:00', 2400, 'Completed', DEFAULT);
+                          ('5J-7150', '5J', 'BCD', 'PPS', '2026-12-12 9:30:00', '2026-12-12 12:30:00', 3800, 'Completed', DEFAULT),
+                          ('Z2-2305', 'Z2', 'DVO', 'ZAM', '2026-12-14 10:30:00', '2026-12-14 11:40:00', 2600, 'Delayed', DEFAULT),
+                          ('PR-9817', 'PR', 'MNL', 'CEB', '2026-12-15 11:45:00', '2026-12-15 12:05:00', 1900, 'Delayed', DEFAULT),
+                          ('5J-1734', '5J', 'DRP', 'DVO', '2026-12-17 12:15:00', '2026-12-17 15:50:00', 4000, 'Completed', DEFAULT),
+                          ('Z2-2271', 'Z2', 'DGT', 'CGY', '2026-12-20 13:30:00', '2026-12-20 16:20:00', 3800, 'Scheduled', DEFAULT),
+                          ('Z2-5185', 'Z2', 'MNL', 'ILO', '2026-12-20 14:45:00', '2026-12-20 15:00:00', 2000, 'Cancelled', DEFAULT),
+                          ('PR-3145', 'PR', 'MNL', 'DRP', '2026-12-27 15:00:00', '2026-12-27 16:10:00', 1800, 'Scheduled', DEFAULT),
+                          ('5J-5072', '5J', 'ILO', 'TAC', '2027-01-11 16:30:00', '2027-01-11 17:55:00', 2500, 'Delayed', DEFAULT),
+                          ('Z2-0208', 'Z2', 'MNL', 'BCD', '2027-01-13 17:15:00', '2027-01-13 18:30:00', 2400, 'Completed', DEFAULT);
 /*!40000 ALTER TABLE FLIGHT ENABLE KEYS */;
 UNLOCK TABLES;
 
