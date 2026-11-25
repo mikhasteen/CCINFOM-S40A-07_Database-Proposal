@@ -8,7 +8,7 @@
     <title>Record Flight</title>
 </head>
 <body>
-    <h1>Recording Flight Successful</h1>
-    <h1>Recording Flight Unsuccessful</h1>
+    <h1>Flight Management Successful</h1>
+    <h1>Flight Management Unsuccessful</h1>
 </body>
 </html>
