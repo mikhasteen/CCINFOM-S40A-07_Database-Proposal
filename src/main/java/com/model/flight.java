@@ -17,6 +17,9 @@ public class Flight {
     public String status;
     public int capacity;
 
+    final String DEFAULT_STATUS = "Scheduled";
+    final int DEFAULT_CAPACITY = 100;
+
     //Lists
     public ArrayList<String> flight_codeList = new ArrayList<>();
     public ArrayList<String> airline_codeList = new ArrayList<>();
@@ -49,6 +52,8 @@ public class Flight {
     {
         try
         {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
             //Connect to database
             Connection conn;
             conn = DriverManager.getConnection(
@@ -60,7 +65,7 @@ public class Flight {
 
             //Prepare SQL Statement
             PreparedStatement pstmt = conn.prepareStatement
-                ("INSERT INTO FLIGHT (flight_code, airline_code, origin, destination, departure, arrival, base_fare) VALUE (?, ?, ?, ?, ?, ?, ?)");
+                ("INSERT INTO FLIGHT (flight_code, airline_code, origin, destination, departure, arrival, base_fare) VALUES (?, ?, ?, ?, ?, ?, ?)");
             pstmt.setString(1, flight_code);
             pstmt.setString(2, flight_code.substring(0, 2));
             pstmt.setString(3, origin);
@@ -70,6 +75,18 @@ public class Flight {
             pstmt.setDouble(7, base_fare);
 
             pstmt.executeUpdate();
+
+            flight_codeList.add(flight_code);
+            airline_codeList.add(airline_code);
+            originList.add(origin);
+            destinationList.add(destination);
+            departureList.add(departure);
+            arrivalList.add(arrival);
+            base_fareList.add(base_fare);
+
+            statusList.add(DEFAULT_STATUS);
+            capacityList.add(DEFAULT_CAPACITY);
+
 
             pstmt.close();
             conn.close();
@@ -83,80 +100,75 @@ public class Flight {
         }
     }
 
-    // public int update_flight()
-    // {
-    //     try
-    //     {
-    //         //Connect to database
-    //         Connection conn;
-    //         conn = DriverManager.getConnection(
-    //             props.getProperty("db.url"),        //url
-    //             props.getProperty("db.username"),   //root
-    //             props.getProperty("db.password")    //password
-    //         );
-    //         System.out.println("Connection Succesful");
+    public int update_flight()
+    {
+        try
+        {
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
-    //         //Prepare SQL Statement
-    //         PreparedStatement pstmt = conn.prepareStatement
-    //             ("UPDATE FLIGHT SET arrival = ?, status = ? WHERE flight_code = ?");
-    //         pstmt.setString(1, arrival);
-    //         pstmt.setString(2, status);
-    //         pstmt.setString(3, flight_code);
+            //Connect to database
+            Connection conn;
+            conn = DriverManager.getConnection(
+                props.getProperty("db.url"),        //url
+                props.getProperty("db.username"),   //root
+                props.getProperty("db.password")    //password
+            );
+            System.out.println("Connection Succesful");
 
-    //         pstmt.executeUpdate();
+            //Prepare SQL Statement
+            PreparedStatement pstmt = conn.prepareStatement
+                ("UPDATE FLIGHT SET arrival = ?, status = ? WHERE flight_code = ?");
+            pstmt.setString(1, arrival);
+            pstmt.setString(2, status);
+            pstmt.setString(3, flight_code);
 
-    //         pstmt.close();
-    //         conn.close();
+            pstmt.executeUpdate();
 
-    //         return 1;
+            pstmt.close();
+            conn.close();
 
-    //     } catch (Exception e)
-    //     {
-    //         e.printStackTrace();
-    //         return 0;
-    //     }
-    // }
+            return 1;
 
-    // public int delete_flight()
-    // {
-    //     try
-    //     {
-    //         //Connect to database
-    //         Connection conn;
-    //         conn = DriverManager.getConnection(
-    //             props.getProperty("db.url"),        //url
-    //             props.getProperty("db.username"),   //root
-    //             props.getProperty("db.password")    //password
-    //         );
-    //         System.out.println("Connection Succesful");
+        } catch (Exception e)
+        {
+            e.printStackTrace();
+            return 0;
+        }
+    }
 
-    //         //Prepare SQL Statement
-    //         PreparedStatement pstmt = conn.prepareStatement
-    //             ("DELETE FROM FLIGHT WHERE flight_code = ?");
-    //         pstmt.setString(1, flight_code);
+    public int delete_flight()
+    {
+        try
+        {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            //Connect to database
+            Connection conn;
+            conn = DriverManager.getConnection(
+                props.getProperty("db.url"),        //url
+                props.getProperty("db.username"),   //root
+                props.getProperty("db.password")    //password
+            );
+            System.out.println("Connection Succesful");
+
+            //Prepare SQL Statement
+            PreparedStatement pstmt = conn.prepareStatement
+                ("DELETE FROM FLIGHT WHERE flight_code = ?");
+            pstmt.setString(1, flight_code);
             
-    //         pstmt.executeUpdate();
+            pstmt.executeUpdate();
 
-    //         pstmt.close();
-    //         conn.close();
+            pstmt.close();
+            conn.close();
 
-    //         return 1;
+            return 1;
 
-    //     } catch (Exception e)
-    //     {
-    //         e.printStackTrace();
-    //         return 0;
-    //     }
-    // }
-
-    // public static void main(String[] args){
-    //     try(java.sql.Connection conn = com.util.DBConnection.getConnection()){
-    //         System.out.println("Connected! Catalog: " + conn.getCatalog());
-    //     }catch (Exception e){
-    //         System.out.println("Connection Failed: " +e);
-    //         e.printStackTrace();
-    //     }
-    // }
+        } catch (Exception e)
+        {
+            e.printStackTrace();
+            return 0;
+        }
+    }
 
 
     public static void main(String[] args)

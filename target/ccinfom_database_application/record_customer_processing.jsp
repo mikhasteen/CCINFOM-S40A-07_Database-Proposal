@@ -8,7 +8,7 @@
     <title>Customer Records</title>
 </head>
 <body>
-    <h1>Recording Flight Successful</h1>
-    <h1>Recording Flight Unsuccessful</h1>
+    <h1>Recording Customer Data Successful</h1>
+    <h1>Recording Customer Data Unsuccessful</h1>
 </body>
 </html>

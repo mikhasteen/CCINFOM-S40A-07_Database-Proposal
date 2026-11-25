@@ -1,0 +1,40 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.*" %>
+<%@ page import="java.time.*" %>
+<%@ page import="java.time.format.*" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Record Flight</title>
+</head>
+<body>
+    <jsp:useBean id="F" class="com.model.Flight" scope="session" />
+    <%
+        String var_flight_code = request.getParameter("flight_code");
+        F.flight_code = var_flight_code;
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+        String var_arrival = request.getParameter("arrival");
+        LocalDateTime arrivalDateTime = LocalDateTime.parse(var_arrival);
+        F.arrival = arrivalDateTime.format(formatter);
+
+        String var_status = request.getParameter("status");
+        F.status = var_status;
+
+        int status = F.update_flight();
+
+        if(status == 1) {
+    %>
+            <h1>Updating Flight Successful</h1>
+    <%
+        } else {
+    %>
+            <h1>Updating Flight Unsuccessful</h1>
+    <%
+        }
+    %>
+</body>
+</html>
