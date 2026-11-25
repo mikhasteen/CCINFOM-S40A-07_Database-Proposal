@@ -37,15 +37,14 @@
         F.base_fare = var_base_fare;
 
         int status = F.record_flight();
-        out.println("Status returned: " + status + "<br>");
 
         if(status == 1) {
     %>
-            <h1>Flight Management Successful</h1>
+            <h1>Recording Flight Successful</h1>
     <%
         } else {
     %>
-            <h1>Flight Management Unsuccessful</h1>
+            <h1>Recording Flight Unsuccessful</h1>
     <%
         }
     %>

@@ -48,6 +48,63 @@ public class Flight {
         }
     }
 
+    public int read_flight()
+    {
+        try
+        {
+            // flight_codeList.clear();
+            // airline_codeList.clear();
+            // originList.clear();
+            // destinationList.clear();
+            // departureList.clear();
+            // arrivalList.clear();
+            // base_fareList.clear();
+            // statusList.clear();
+            // capacityList.clear();
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            //Connect to database
+            Connection conn;
+            conn = DriverManager.getConnection(
+                props.getProperty("db.url"),        //url
+                props.getProperty("db.username"),   //root
+                props.getProperty("db.password")    //password
+            );
+            System.out.println("Connection Succesful");
+
+            //Prepare SQL Statement
+            PreparedStatement pstmt = conn.prepareStatement
+                ("SELECT * FROM FLIGHT");
+
+            ResultSet rs = pstmt.executeQuery();
+
+            while(rs.next())
+            {
+                flight_codeList.add(rs.getString("flight_code"));
+                airline_codeList.add(rs.getString("airline_code"));
+                originList.add(rs.getString("origin"));
+                destinationList.add(rs.getString("destination"));
+                departureList.add(rs.getString("departure"));
+                arrivalList.add(rs.getString("arrival"));
+                base_fareList.add(rs.getDouble("base_fare"));
+                statusList.add(rs.getString("status"));
+                capacityList.add(rs.getInt("capacity"));
+            }
+
+            rs.close();
+            pstmt.close();
+            conn.close();
+
+            return 1;
+
+        } catch (Exception e)
+        {
+            System.out.println(e.getMessage());
+            return 0;
+        }
+    }
+
     public int record_flight()
     {
         try
@@ -77,7 +134,7 @@ public class Flight {
             pstmt.executeUpdate();
 
             flight_codeList.add(flight_code);
-            airline_codeList.add(airline_code);
+            airline_codeList.add(flight_code.substring(0, 2));
             originList.add(origin);
             destinationList.add(destination);
             departureList.add(departure);
@@ -86,7 +143,6 @@ public class Flight {
 
             statusList.add(DEFAULT_STATUS);
             capacityList.add(DEFAULT_CAPACITY);
-
 
             pstmt.close();
             conn.close();
@@ -158,6 +214,20 @@ public class Flight {
             
             pstmt.executeUpdate();
 
+            int index = flight_codeList.indexOf(flight_code);
+            if(index != -1)
+            {
+                flight_codeList.remove(index);
+                airline_codeList.remove(index);
+                originList.remove(index);
+                destinationList.remove(index);
+                departureList.remove(index);
+                arrivalList.remove(index);
+                base_fareList.remove(index);
+                statusList.remove(index);
+                capacityList.remove(index);
+            }
+
             pstmt.close();
             conn.close();
 
@@ -173,17 +243,17 @@ public class Flight {
 
     public static void main(String[] args)
     {
-        Flight F = new Flight();
+        // Flight F = new Flight();
 
-        //Test recording
-        F.flight_code = "PR-1234";
-        F.origin = "MNL";
-        F.destination = "CEB";
-        F.departure = "2025/12/12 10:00:00";
-        F.arrival = "2025/12/12 11:00:00";
-        F.base_fare = 2300.00;
+        // //Test recording
+        // F.flight_code = "PR-1234";
+        // F.origin = "MNL";
+        // F.destination = "CEB";
+        // F.departure = "2025/12/12 10:00:00";
+        // F.arrival = "2025/12/12 11:00:00";
+        // F.base_fare = 2300.00;
 
-        F.record_flight();
+        // F.record_flight();
 
         // //Test updating
         // F.flight_code = "PR-1234";

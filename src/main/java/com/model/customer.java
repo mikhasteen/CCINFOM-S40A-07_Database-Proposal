@@ -52,7 +52,7 @@ public class Customer{
         return birthday;
     }
 
-    public String getmembership_stauts(){
+    public String getmembership_status(){
         return membership_status;
     }
 

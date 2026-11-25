@@ -1,16 +1,16 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.time.*" %>
-<%@ page import="java.time.format.*" %>
+<%@ page import="java.time.format*" %>
 
 <!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Record Flight</title>
+    <title>View Flights</title>
 </head>
 <body>
-    <jsp:useBean id="F" class="com.model.Flight" scope="session" />
+    <jsp:useBean id="F" class="com.model.Flight" scope="page" />
     <%
         String var_flight_code = request.getParameter("flight_code");
         F.flight_code = var_flight_code;

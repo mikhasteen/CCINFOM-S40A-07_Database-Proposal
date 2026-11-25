@@ -15,8 +15,9 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>21</maven.compiler.source>   <!--c hanged 1.7 to 21 -->
+    <maven.compiler.source>21</maven.compiler.source>   <!-- changed 1.7 to 21 -->
     <maven.compiler.target>21</maven.compiler.target>   <!-- changed 1.7 to 21 -->
+    <maven.compiler.release>21</maven.compiler.release>   <!-- added -->
   </properties>
 
   <dependencies>
@@ -43,6 +44,18 @@
 
   <build>
     <finalName>ccinfom_database_application</finalName>
+
+    <plugins>                                               <!-- added -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.13.0</version>
+            <configuration>
+                <release>21</release>
+            </configuration>
+        </plugin>
+    </plugins>
+
     <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
       <plugins>
         <plugin>

@@ -2,4 +2,3 @@ com\dao\customerDAO.class
 com\model\Customer.class
 com\model\Flight.class
 com\util\DBConnection.class
-com\util\ConnectionTest.class

@@ -1,20 +1,22 @@
-package com.util;
+// IGNORE THIS!!! ITS JS FOR TESTING
 
-import java.sql.*;
+// package com.util;
 
-public class ConnectionTest{
-    public static void main(String[] args){
-        try(Connection conn = DBConnection.getConnection();
-            Statement st = conn.createStatement();
-            ResultSet rs = st.executeQuery("SELECT DATABASE()")){
+// import java.sql.*;
 
-                System.out.println("Connected");
-                if(rs.next()){
-                    System.out.println("Using db: " + rs.getString(1));
-                }
-            }catch (Exception e){
-                System.out.println("Connection Failed " +e);
-                e.printStackTrace();
-            }
-    }
-}
+// public class ConnectionTest{
+//     public static void main(String[] args){
+//         try(Connection conn = DBConnection.getConnection();
+//             Statement st = conn.createStatement();
+//             ResultSet rs = st.executeQuery("SELECT DATABASE()")){
+
+//                 System.out.println("Connected");
+//                 if(rs.next()){
+//                     System.out.println("Using db: " + rs.getString(1));
+//                 }
+//             }catch (Exception e){
+//                 System.out.println("Connection Failed " +e);
+//                 e.printStackTrace();
+//             }
+//     }
+// }
