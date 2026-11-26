@@ -39,7 +39,11 @@ VALUES
   ('Z2', 'AirAsia Philippines',  'Asia',          '+63285550103',  'support@z2.example.com', 25,   'Active'),
   ('SQ', 'Singapore Airlines',   'Asia',          '+6565550104',   'support@sq.example.com', 140,  'Active'),
   ('AA', 'American Airlines',    'North America', '+12125550105',  'support@aa.example.com', 950,  'Active'),
-  ('QF', 'Qantas',               'Oceania',       '+61255550106',  'support@qf.example.com', NULL, 'Inactive');
+  ('QF', 'Qantas',               'Oceania',       '+61255550106',  'support@qf.example.com', NULL, 'Inactive'),
+  ('CX', 'Cathay Pacific',       'Asia',          '+85227473333',  'support@cx.example.com', 180,  'Active'),
+  ('JL', 'Japan Airlines',       'Asia',          '+81354603121',  'support@jl.example.com', 155,  'Active'),
+  ('NH', 'All Nippon Airways',   'Asia',          '+81367013200',  'support@nh.example.com', 210,  'Active'),
+  ('EK', 'Emirates',             'Asia',          '+971600555555', 'support@ek.example.com', 260,  'Active');
 UNLOCK TABLES;
 
 -- done by Amanda Go
