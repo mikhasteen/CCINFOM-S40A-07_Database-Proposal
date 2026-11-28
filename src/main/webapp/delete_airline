@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Airline</title>
+</head>
+<body>
+  <h1>Delete Airline</h1>
+
+  <form action="delete_airline_processing.jsp" method="post" onsubmit="return confirm('Are you sure you want to delete this airline?');">
+    <p>
+      <label for="airline_code">Airline Code to Delete:</label><br>
+      <input type="text" id="airline_code" name="airline_code" maxlength="10" required>
+    </p>
+
+    <button type="submit">Delete Airline</button>
+  </form>
+
+  <p><a href="airline.html">Back to Airline Menu</a></p>
+</body>
+</html>
