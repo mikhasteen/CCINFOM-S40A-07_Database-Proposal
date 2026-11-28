@@ -15,7 +15,8 @@
         F.read_flight();
     %>
     <form action="update_flight_processing.jsp" method="POST">
-    Flight Code: <select id="flight_code" name="flight_code">
+    Flight Code: <select id="flight_code" name="flight_code" required>
+        <option value ="" disabled selected> -- Please Select an Option -- </option>
     <%
         for(int i=0; i<F.flight_codeList.size(); i++) {
     %>
@@ -26,15 +27,19 @@
         }
     %>
     </select><br>
-        <!-- Flight Code:    <input type="text" id="flight_code" name="flight_code"><br> -->
-        Arrival:        <input type="datetime-local" step="1" id="arrival" name="arrival"><br>
-        Status:         <select id="status" name="status">
+        Arrival:        <input type="datetime-local" step="1" id="arrival" name="arrival" required><br>
+        Status:         <select id="status" name="status" required>
+                            <option value ="" disabled selected> -- Please Select an Option -- </option>
                             <option value="Scheduled">Scheduled</option>
                             <option value="Delayed">Delayed</option>
                             <option value="Cancelled">Cancelled</option>
                             <option value="Completed">Completed</option>
                         </select><br>
         <input type="submit" value="Update Flight">
+    </form>
+
+    <form action="flight.html">
+        <button type="submit">Back to Flight Management</button><br>
     </form>
 </body>
 </html>

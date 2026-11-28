@@ -52,16 +52,6 @@ public class Flight {
     {
         try
         {
-            // flight_codeList.clear();
-            // airline_codeList.clear();
-            // originList.clear();
-            // destinationList.clear();
-            // departureList.clear();
-            // arrivalList.clear();
-            // base_fareList.clear();
-            // statusList.clear();
-            // capacityList.clear();
-
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             //Connect to database
@@ -180,6 +170,20 @@ public class Flight {
 
             pstmt.executeUpdate();
 
+            //Update the Array List
+            int index = -1;
+            for(int i=0; i<flight_codeList.size() && index==-1; i++)
+            {
+                if(flight_codeList.get(i).equals(flight_code))
+                    index = i;
+            }
+
+            if(index != -1)
+            {
+                arrivalList.set(index, arrival);
+                statusList.set(index, status);
+            }
+
             pstmt.close();
             conn.close();
 
@@ -240,10 +244,80 @@ public class Flight {
         }
     }
 
+    public int view_flight(String status)
+    {
+        try
+        {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            //Connect to database
+            Connection conn;
+            conn = DriverManager.getConnection(
+                props.getProperty("db.url"),        //url
+                props.getProperty("db.username"),   //root
+                props.getProperty("db.password")    //password
+            );
+            System.out.println("Connection Succesful");
+
+            //Clear Array Lists to store filtered records
+            flight_codeList.clear();
+            airline_codeList.clear();
+            originList.clear();
+            destinationList.clear();
+            departureList.clear();
+            arrivalList.clear();
+            base_fareList.clear();
+            statusList.clear();
+            capacityList.clear();
+
+            String sqlstmt;
+
+            if(!status.equals("All Status"))
+            {
+                sqlstmt = "SELECT * FROM FLIGHT WHERE status = ?";
+            } else
+            {
+                sqlstmt = "SELECT * FROM FLIGHT";
+            }
+
+            //Prepare SQL Statement
+            PreparedStatement pstmt = conn.prepareStatement
+                (sqlstmt);
+            
+            if(!status.equals("All Status"))
+                pstmt.setString(1, status);
+
+            ResultSet rs = pstmt.executeQuery();
+
+            while(rs.next())
+            {
+                flight_codeList.add(rs.getString("flight_code"));
+                airline_codeList.add(rs.getString("airline_code"));
+                originList.add(rs.getString("origin"));
+                destinationList.add(rs.getString("destination"));
+                departureList.add(rs.getString("departure"));
+                arrivalList.add(rs.getString("arrival"));
+                base_fareList.add(rs.getDouble("base_fare"));
+                statusList.add(rs.getString("status"));
+                capacityList.add(rs.getInt("capacity"));
+            }
+
+            pstmt.close();
+            conn.close();
+
+            return 1;
+
+        } catch (Exception e)
+        {
+            e.printStackTrace();
+            return 0;
+        }
+    }
+
 
     public static void main(String[] args)
     {
-        // Flight F = new Flight();
+        //Flight F = new Flight();
 
         // //Test recording
         // F.flight_code = "PR-1234";
@@ -266,5 +340,14 @@ public class Flight {
         // F.flight_code = "PR-1234";
        
         // F.delete_flight();
+
+        //Test viewing
+        // String status = "Delayed";
+        // F.view_flight(status);
+        
+        // for(int i=0; i<F.flight_codeList.size(); i++)
+        // {
+        //     System.out.printf("%s", F.flight_codeList.get(i));
+        // }
     }
 }

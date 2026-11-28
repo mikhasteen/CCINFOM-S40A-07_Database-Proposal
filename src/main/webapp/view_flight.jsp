@@ -8,31 +8,20 @@
     <title>View Flights</title>
 </head>
 <body>
-    <jsp:useBean id="F" class="com.model.Flight" scope="session" />
-    <%
-        String var_flight_code = request.getParameter("flight_code");
-        F.flight_code = var_flight_code;
+    <jsp:useBean id="F" class="com.model.Flight" scope="page" />
+    <form action="view_flight_processing.jsp" method="GET">
+    Status:     <select id="status" name="status" required>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Delayed">Delayed</option>
+                    <option value="Cancelled">Cancelled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="All Status">All Status</option>
+                </select><br>
+        <input type="submit" value="View Flights">
+    </form>
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
-        String var_arrival = request.getParameter("arrival");
-        LocalDateTime arrivalDateTime = LocalDateTime.parse(var_arrival);
-        F.arrival = arrivalDateTime.format(formatter);
-
-        String var_status = request.getParameter("status");
-        F.status = var_status;
-
-        int status = F.update_flight();
-
-        if(status == 1) {
-    %>
-            <h1>Updating Flight Successful</h1>
-    <%
-        } else {
-    %>
-            <h1>Updating Flight Unsuccessful</h1>
-    <%
-        }
-    %>
+    <form action="flight.html">
+        <button type="submit">Back to Flight Management</button><br>
+    </form>
 </body>
 </html>

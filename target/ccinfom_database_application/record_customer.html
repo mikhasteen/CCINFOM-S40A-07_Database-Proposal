@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Customer Records</title>
+    <title>Record Customer</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
@@ -15,6 +15,13 @@
         Passport Number:    <input type="text" maxlength="9" id="passport_number" name="passport_number"><br>
         Nationality:        <input type="text" id="nationality" name="nationality"><br>
         Birthday:           <input type="date" id="birthday" name="birthday"><br>
+        Membership Status:  <select id="membership_status" name="membership_status" required>
+                                <option value ="" disabled selected> -- Please Select and Option -- </option>
+                                <option value="Regular">Regular</option>
+                                <option value="Silver">Silver</option>
+                                <option value="Gold">Gold</option>
+                                <option value="Platinum">Platinum</option>
+                            </select></br>    
         <input type="submit" value="Customer Record">        
     </form>
 

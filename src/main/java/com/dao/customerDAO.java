@@ -55,6 +55,28 @@ public class customerDAO{
                 }
         }
 
+        public boolean updateCustomer(Customer c) throws SQLException{
+            String sql =    "UPDATE customer SET phone_number = ?, email = ?, passport_number = ?, membership_status = ?,"
+                            + "WHERE customer_id = ?";
+            try(Connection conn = DBConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)){
+                    
+                    pstmt.setString(1, c.getphone_number());
+                    pstmt.setString(2, c.getemail());
+                    pstmt.setString(3, c.getpassport_number());
+                    pstmt.setString(4, c.getmembership_status());
+                    pstmt.setInt(5, c.getcustomer_id());
+
+                    int rows = pstmt.executeUpdate();
+                    if (rows > 0){
+                        return true;
+                    }
+                    else{
+                        return false;
+                    }
+                }
+        }
+
         private Customer mapRow(ResultSet rs) throws SQLException{
             Customer c = new Customer();
             c.setcustomer_id(rs.getInt("customer_id"));

@@ -6,16 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <form action="record_customer_processing.jsp">
-        Phone Number:       <input type="text" maxlength="15" id="phone_number" name="phone_number"><br>
-        Email:              <input type="text" id="email" name="email"><br>
-        Passport Number:    <input type="text" maxlength="9" id="passport_number" name="passport_number"><br>
-        Membership Status:  <select id="status" name="membership status">
+    <form action="update_customer_processing.jsp" method = "post">
+        Customer Id:        <input type="number" id="customer_id" name="customer_id" min="1" required><br>
+        Phone Number:       <input type="tel" maxlength="15" id="phone_number" name="phone_number" required
+                                    pattern="\+[1-9][0-9]{7, 18}" placeholder="+639171234567"><br>
+        Email:              <input type="text" id="email" name="email" required
+                                    placeholder="sampleemail@example.com"><br>
+        Passport Number:    <input type="text" maxlength="9" id="passport_number" name="passport_number" required
+                                    pattern="[A-Z0-9]{6,9}" placeholder="P0123456A"><br>
+        Membership Status:  <select id="status" name="membership_status" required>
+                                <option value ="" disabled selected> -- Please Select an Option -- </option>
                                 <option value="Regular">Regular</option>
                                 <option value="Silver">Silver</option>
                                 <option value="Gold">Gold</option>
-                                <option value="Platinum">Platinum</option><br>
-                            </select>    
+                                <option value="Platinum">Platinum</option>
+                            </select></br>
         <input type="submit" value="Customer Record"> 
     </form>
 

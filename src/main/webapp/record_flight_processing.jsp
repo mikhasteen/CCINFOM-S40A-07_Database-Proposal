@@ -12,15 +12,15 @@
 <body>
     <jsp:useBean id="F" class="com.model.Flight" scope="session" />
     <%
-        String var_flight_code = request.getParameter("flight_code");
+        String var_flight_code = request.getParameter("flight_code").trim();
         F.flight_code = var_flight_code;
 
         F.airline_code = var_flight_code.substring(0, 2);
 
-        String var_origin = request.getParameter("origin");
+        String var_origin = request.getParameter("origin").trim();
         F.origin = var_origin;
 
-        String var_destination = request.getParameter("destination");
+        String var_destination = request.getParameter("destination").trim();
         F.destination = var_destination;
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -36,17 +36,32 @@
         double var_base_fare = Double.parseDouble(request.getParameter("base_fare"));
         F.base_fare = var_base_fare;
 
-        int status = F.record_flight();
-
-        if(status == 1) {
-    %>
-            <h1>Recording Flight Successful</h1>
-    <%
-        } else {
+        if(arrivalDateTime.isBefore(departureDateTime))
+        {
     %>
             <h1>Recording Flight Unsuccessful</h1>
+            <h2>Invalid Arrival</h2>
     <%
+        } else
+        {
+            int status = F.record_flight();
+
+            if(status == 1)
+            {
+    %>
+                <h1>Recording Flight Successful</h1>
+    <%
+            } else
+            {
+    %>
+                <h1>Recording Flight Unsuccessful</h1>
+    <%
+            }
         }
     %>
+
+    <form action="flight.html">
+        <button type="submit">Back to Flight Management</button><br>
+    </form>
 </body>
 </html>

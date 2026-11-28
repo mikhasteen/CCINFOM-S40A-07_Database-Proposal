@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <form action="record_customer_processing.jsp">
+    <form action="update_customer_processing.jsp">
         Phone Number:       <input type="text" maxlength="15" id="phone_number" name="phone_number"><br>
         Email:              <input type="text" id="email" name="email"><br>
         Passport Number:    <input type="text" maxlength="9" id="passport_number" name="passport_number"><br>
         Membership Status:  <select id="status" name="membership status">
+                                <option value ="" disabled selected> -- Please Select and Option -- </option>
                                 <option value="Regular">Regular</option>
                                 <option value="Silver">Silver</option>
                                 <option value="Gold">Gold</option>
-                                <option value="Platinum">Platinum</option><br>
-                            </select>    
+                                <option value="Platinum">Platinum</option>
         <input type="submit" value="Customer Record"> 
     </form>
 

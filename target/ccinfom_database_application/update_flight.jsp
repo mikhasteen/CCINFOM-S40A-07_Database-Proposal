@@ -26,7 +26,6 @@
         }
     %>
     </select><br>
-        <!-- Flight Code:    <input type="text" id="flight_code" name="flight_code"><br> -->
         Arrival:        <input type="datetime-local" step="1" id="arrival" name="arrival"><br>
         Status:         <select id="status" name="status">
                             <option value="Scheduled">Scheduled</option>
