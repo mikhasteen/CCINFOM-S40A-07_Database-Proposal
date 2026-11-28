@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Airline</title>
+</head>
+<body>
+  <h1>Update Airline</h1>
+
+  <form action="update_airline_processing.jsp" method="post">
+    <p>
+      <label for="airline_code">Target Airline Code (to update):</label><br>
+      <input type="text" id="airline_code" name="airline_code" maxlength="10" required>
+    </p>
+
+    <p>
+      <label for="airline_name">Airline Name:</label><br>
+      <input type="text" id="airline_name" name="airline_name" maxlength="100" required>
+    </p>
+
+    <p>
+      <label for="continent">Continent:</label><br>
+      <input type="text" id="continent" name="continent" maxlength="50" required>
+    </p>
+
+    <p>
+      <label for="contact_no">Contact No.:</label><br>
+      <input type="text" id="contact_no" name="contact_no" maxlength="20" required>
+    </p>
+
+    <p>
+      <label for="support_email">Support Email:</label><br>
+      <input type="email" id="support_email" name="support_email" maxlength="100" required>
+    </p>
+
+    <p>
+      <label for="fleet_size">Fleet Size (Optional):</label><br>
+      <input type="number" id="fleet_size" name="fleet_size" min="0" step="1">
+    </p>
+
+    <p>
+      <label for="status">Status:</label><br>
+      <select id="status" name="status" required>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </p>
+
+    <button type="submit">Update Airline</button>
+  </form>
+
+  <p><a href="airline.html">Back to Airline Menu</a></p>
+</body>
+</html>
