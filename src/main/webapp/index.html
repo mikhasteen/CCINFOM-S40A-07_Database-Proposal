@@ -10,21 +10,55 @@
 
 </head>
 <body>
-    <div class = "navbar">
-        <div class="left-navbar">
-            <h1><i class="fa-solid fa-plane"></i>Flight Booking</h1>
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
         </div>
 
-        <div class="right-navbar">
-            <a href="customer.html">Customer Management</a>
-            <a href="reservation.html">Reservation Management</a>
-            <a href="flight.html">Flight Management</a>
-            <a href="airline.html">Airline Management</a>
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
         </div>
+    </header>
 
-        <div class="background">
-            <img src="images/plane_background.jpg" alt="airplane flying" width="400" height="400">
-        </div>
+    <div class = "background">
+        <img src="images/plane_background.png" alt="Plane Flying">
     </div>
+
+    <section class="intro">
+        <div class = "intro-box">
+            <h3>Welcome to</h3>
+            <h1>Flight Booking</h1>
+            <p>Manage customers, flights, reservations, and airlines in one place</p>
+        </div>
+    </section>
+
+    <section class="records">
+        <h2 class="section-title">Records</h2>
+        <div class="action-grid">
+            <a href="customer.html" class="action-card">
+                <i class="fa-solid fa-users"></i>
+                <h3> Customers</h3>
+                <p>Record, Update, Delete, and View Customer data</p>
+            </a>
+            <a href="reservation.html" class="action-card">
+                <i class="fa-solid fa-ticket-simple"></i>
+                <h3> Reservation</h3>
+                <p>Handle booking and payments</p>
+            </a>
+            <a href="flight.html" class="action-card">
+                <i class="fa-solid fa-ticket-simple"></i>
+                <h3> Flight</h3>
+                <p>Manage flight schedules and status</p>
+            </a>
+            <a href="airline.html" class="action-card">
+                <i class="fa-solid fa-ticket-simple"></i>
+                <h3> Flight</h3>
+                <p>Manage airline records</p>
+            </a>
+        </div>
+    </section>
 </body>
 </html>
