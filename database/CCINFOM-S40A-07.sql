@@ -140,8 +140,8 @@ UNLOCK TABLES;
 --
 -- Table structure for table RESERVATION
 --
-DROP TABLE IF EXISTS reservation;
-CREATE TABLE reservation (
+DROP TABLE IF EXISTS RESERVATION;
+CREATE TABLE RESERVATION (
   booking_number INT AUTO_INCREMENT PRIMARY KEY,
   customer_id    INT NOT NULL,
   flight_code    VARCHAR(10) NOT NULL,
@@ -158,7 +158,7 @@ CREATE TABLE reservation (
 
 -- cost = FLIGHT.base_fare x class multiplier (Economy 1.0, Business 1.5, First 2.0)
 -- Every booking_date is before that flight's departure.
-INSERT INTO reservation
+INSERT INTO RESERVATION
   (customer_id, flight_code, booking_date, seat_code, travel_class, cost, payment_status, booking_status)
 VALUES
   -- PR-8709 (base 2100)
