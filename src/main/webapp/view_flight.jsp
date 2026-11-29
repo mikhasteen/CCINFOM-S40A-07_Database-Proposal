@@ -1,4 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import = "com.dao.FlightDAO" %>
+<%@ page import = "com.model.Flight"%>
 <%@ page import="java.util.*" %>
 
 <!DOCTYPE html>
@@ -8,7 +10,6 @@
     <title>View Flights</title>
 </head>
 <body>
-    <jsp:useBean id="F" class="com.model.Flight" scope="page" />
     <form action="view_flight_processing.jsp" method="GET">
     Status:     <select id="status" name="status" required>
                     <option value="Scheduled">Scheduled</option>

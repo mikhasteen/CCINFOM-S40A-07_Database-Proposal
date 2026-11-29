@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import = "com.dao.FlightDAO" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.time.*" %>
 <%@ page import="java.time.format.*" %>
@@ -44,7 +45,8 @@
     <%
         } else
         {
-            int status = F.record_flight();
+            FlightDAO DAO = new FlightDAO();
+            int status = DAO.record_flight(F);
 
             if(status == 1)
             {

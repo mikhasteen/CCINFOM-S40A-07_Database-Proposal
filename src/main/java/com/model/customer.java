@@ -3,7 +3,7 @@ package com.model;
 import java.sql.*;
 
 public class Customer{
-    //attribtes 
+    //attributes 
     private int customer_id;
     private String first_name;
     private String middle_name;

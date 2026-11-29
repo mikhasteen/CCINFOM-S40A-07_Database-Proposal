@@ -1,7 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import = "com.model.Flight" %>
+<%@ page import = "com.dao.FlightDAO" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.time.*" %>
-<%@ page import="java.time.format*" %>
+<%@ page import="java.time.format.*" %>
 
 <!DOCTYPE html>
 <html>
@@ -24,7 +26,8 @@
         String var_status = request.getParameter("status");
         F.status = var_status;
 
-        int status = F.update_flight();
+        FlightDAO DAO = new FlightDAO();
+        int status = DAO.update_flight(F);
 
         if(status == 1) {
     %>
