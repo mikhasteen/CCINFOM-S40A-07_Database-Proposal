@@ -10,14 +10,18 @@
 <body>
     <jsp:useBean id="F" class="com.model.Flight" scope="page" />
     <form action="view_flight_processing.jsp" method="GET">
-    Status:     <select id="status" name="status">
+    Status:     <select id="status" name="status" required>
                     <option value="Scheduled">Scheduled</option>
                     <option value="Delayed">Delayed</option>
                     <option value="Cancelled">Cancelled</option>
                     <option value="Completed">Completed</option>
                     <option value="All Status">All Status</option>
                 </select><br>
-        <input type="submit" value="Update Flight">
+        <input type="submit" value="View Flights">
+    </form>
+
+    <form action="flight.html">
+        <button type="submit">Back to Flight Management</button><br>
     </form>
 </body>
 </html>

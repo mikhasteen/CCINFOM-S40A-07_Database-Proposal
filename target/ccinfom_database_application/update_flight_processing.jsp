@@ -36,5 +36,9 @@
     <%
         }
     %>
+
+    <form action="flight.html">
+        <button type="submit">Back to Flight Management</button><br>
+    </form>
 </body>
 </html>

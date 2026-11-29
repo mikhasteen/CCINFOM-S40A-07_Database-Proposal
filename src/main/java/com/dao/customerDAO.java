@@ -4,9 +4,9 @@ import com.model.Customer;
 import com.util.DBConnection;
 
 import java.sql.*;
-import java.util.*;
+// import java.util.*;
 
-public class customerDAO{
+public class CustomerDAO{
     public int addCustomer(Customer c) throws SQLException{
         //prepare SQL statements 
        String sql = "INSERT INTO customer "

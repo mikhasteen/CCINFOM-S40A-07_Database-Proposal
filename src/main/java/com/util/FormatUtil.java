@@ -36,15 +36,38 @@ public class FormatUtil{
         }
     }
 
-    //phone number format (depending on country)
+    //phone number only accepts digit inputs
     public static String phoneformat(String input){
-        if (input == null){
+        if(input == null){
             return null;
         }
 
-        String phone = input.trim().replaceAll("[\\s\\-().]", "");
-        
-        if(phone.matches("\\+[1-9]\\d{7,13}")){
+        String phone = input.trim().replaceAll("]\\s\\-().]", "");
+
+        if(phone.matches("\\+[1-9]\\d{7, 13}")){
+            return phone;
+        }
+        else{
+            return null;
+        }
+    }
+
+    //phone number format (depending on country)
+    public static String phoneformat(String countryCode, String number){
+        if(countryCode == null || number == null){
+            return null;
+        }
+
+        if(!number.trim().matches("[0-9\\s\\-().]+")){
+            return null;
+        }
+
+        String digit = number.replaceAll("[^0-9]", "");
+        digit = digit.replaceFirst("^0+", "");
+
+        String phone = countryCode.trim() + digit;
+
+        if(phone.matches("\\+[1-9]\\d{7, 13")){
             return phone;
         }
         else{

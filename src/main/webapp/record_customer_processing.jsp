@@ -1,7 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import = "com.dao.customerDAO" %>
-<%@ page import = "com.util.*"%>
-<%@ page import="java.util.*" %>
+<%@ page import = "com.dao.CustomerDAO" %>
+<%@ page import = "com.util.FormatUtil"%>
 <%@ page import="java.sql.*" %>
 
 <!DOCTYPE html>
@@ -17,6 +16,7 @@
         String var_middle_name = request.getParameter("customer_middle_name");
         String var_last_name = request.getParameter("customer_last_name");
         String var_phone_number = request.getParameter("phone_number");
+        String var_country_code = request.getParameter("country_code");
         String var_email = request.getParameter("email");
         String var_passport_number = request.getParameter("passport_number");
         String var_nationality = request.getParameter("nationality");
@@ -24,33 +24,41 @@
         String var_membership_status = request.getParameter("membership_status");
 
         int status = -1;
+        String comment = "";
 
         try{
-            //clean phone, email, passport so they store in 1 format
-            String phone = FormatUtil.phoneformat(var_phone_number);
-            String email = FormatUtil.emailformat(var_email);
-            String passport = FormatUtil.passportformat(var_passport_number);
+            //required fields 
+            if( var_first_name == null || var_first_name.trim().isEmpty() ||
+                var_last_name == null || var_last_name.trim().isEmpty() ||
+                var_nationality == null || var_nationality.trim().isEmpty() ||
+                var_birthday == null || var_birthday.trim().isEmpty()){
 
-            if(phone == null){
-                String comment = "Phone number start with '+'";
+                    comment="Please fill out the required fields";
             }
-            else if(email == null){
-                String comment = "Please input a valid email address"
-            }
-            else if(passport == null){
-                String comment = "Passport number must be 6-9 letters or digits long";
-            }
-            else if (!var_membership_status.equals("Regular") &&
-                    !var_membership_status.equals("Silver") &&
-                    !var_membership_status.equals("Gold") && 
-                    !var_membership_status.equals("Platinum"))
             else{
-                //clear out any possible left over fields 
-                C.setfirst_name(var_first_name.trim());
+                //clean phone, email, passport so they store in 1 format
+                String phone = FormatUtil.phoneformat(var_country_code, var_phone_number);
+                String email = FormatUtil.emailformat(var_email);
+                String passport = FormatUtil.passportformat(var_passport_number);
 
-                //allow middle name to be nulled 
+                //make sure the membership is valid
+                boolean valid_membership =  var_membership_status !=null 
+                                            && (var_membership_status.equals("Regular")
+                                            || var_membership_status.equals("Silver")
+                                            || var_membership_status.equals("Gold")
+                                            || var_membership_status.equals("Platinum"));
+
+                //make sure its the right format
+                Date birthday = Date.valueOf(var_birthday.trim());
+
+                //make sure the bday is before the current date 
+                if(!birthday.toLocalDate().isBefore(java.time.LocalDate.now())){
+                    comment = "This birthday does not exist";
+                }
+
+                C.setfirst_name(var_first_name.trim());
                 if(var_middle_name == null || var_middle_name.trim().isEmpty()){
-                    C.setmiddle_name(var_middle_name.trim());
+                    C.setmiddle_name(null);
                 }
                 else{
                     C.setmiddle_name(var_middle_name.trim());
@@ -64,43 +72,44 @@
                 C.setbirthday(Date.valueOf(var_birthday.trim()));
                 C.setmembership_status(var_membership_status);
 
-                status = new customerDAO().addCustomer(C);
+                status = new CustomerDAO().addCustomer(C);
                 if(status <= 0){
-                    String comment = "could not save";
+                    comment = "could not save";
                 }
             }
         } catch(NullPointerException e){
-            String comment = "Please fill in all required fields.";
+            comment = "Please fill in all required fields.";
         } catch(IllegalArgumentException e){
-            String comment = "Invalid birthday.";
+            comment = "Invalid birthday.";
         } catch(SQLIntegrityConstraintViolationException e){
-            String display ="";
             //email, phone number, and passport MUST all be UNIQUE 
-            String msg = String.valueOf(e.getMessage());
-            if(msg.contains("passsport_number")){
-                display = "The passport number already exist";
+            comment = String.valueOf(e.getMessage());
+            if(comment.contains("passport_number")){
+                comment = "The passport number already exist";
             }
-            else if(msg.contains("email")){
-                display = "This email already exist";
+            else if(comment.contains("email")){
+                comment = "This email already exist";
             }
-            else if(msg.contains("phone_number")){
-                display = "This phone number already exist";
+            else if(comment.contains("phone_number")){
+                comment = "This phone number already exist";
             }
             else{
-                display = "this record already exist";
+                comment = "this record already exist";
             }
         }catch(SQLException e){
             e.printStackTrace();
-            String comment = "Could not save: " + e.getMessage();
+            comment = "Could not save: " + e.getMessage();
         }
 
         if(status > 0) {
     %>
             <h1>Recording Flight Successful</h1>
+            <p>Customer Id: <%=status%></p>
     <%
         } else {
     %>
             <h1>Recording Flight Unsuccessful</h1>
+            <p><%= comment %></p>
     <%
         }
     %>

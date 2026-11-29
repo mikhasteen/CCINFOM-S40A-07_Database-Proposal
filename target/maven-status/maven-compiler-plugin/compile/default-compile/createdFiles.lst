@@ -1,5 +1,7 @@
-com\dao\customerDAO.class
 com\model\Airline.class
-com\model\Customer.class
 com\model\Flight.class
 com\util\DBConnection.class
+com\util\CountryCode.class
+com\util\FormatUtil.class
+com\model\Customer.class
+com\dao\CustomerDAO.class

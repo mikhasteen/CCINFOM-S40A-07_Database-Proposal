@@ -10,22 +10,31 @@
         First Name:         <input type="text" id="customer_first_name" name="customer_first_name" required><br>
         Middle Name:        <input type="text" id="customer_middle_name" name="customer_middle_name"><br>
         Last Name:          <input type="text" id="customer_last_name" name="customer_last_name" required><br>
-        Phone Number:       <input type="tel" maxlength="15" id="phone_number" name="phone_number" required
-                                    pattern="\+[1-9][0-9]{7, 18}" placeholder="+639171234567"><br>
+        Phone Number:       <select id="country_code" name="country_code" required>
+                                <option value ="" disabled selected> -- Country Code -- </option>
+                                <option value = "+63">Philippines (+63)</option>
+                                <option value = "+1">United States (+1)</option>
+                                <option value = "+91">India (+91)</option>
+                                <option value = "+86">China (+86)</option>
+                                <option value = "+44">United Kingdom (+44)</option>
+                                <option value = "+46">Sweden (+46)</option>
+                            </select>
+                            <input  type="tel" id="phone_number" name="phone_number" maxlength="12" required
+                                    pattern="[0-9]{7,12}" placeholder="9171234567"><br>
         Email:              <input type="text" id="email" name="email" required
-                                    placeholder="sampleemail@example.com"><br>
+                                    placeholder="sample@example.com"><br>
         Passport Number:    <input type="text" maxlength="9" id="passport_number" name="passport_number" required
                                     pattern="[A-Z0-9]{6,9}" placeholder="P0123456A"><br>
         Nationality:        <input type="text" id="nationality" name="nationality" required><br>
         Birthday:           <input type="date" id="birthday" name="birthday" required><br>
         Membership Status:  <select id="membership_status" name="membership_status" required>
-                                <option value ="" disabled selected> -- Please Select an Option -- </option>
+                                <option value ="" disabled selected> -- Option -- </option>
                                 <option value="Regular">Regular</option>
                                 <option value="Silver">Silver</option>
                                 <option value="Gold">Gold</option>
                                 <option value="Platinum">Platinum</option>
                             </select></br>    
-        <input type="submit" value="Customer Record">        
+        <input type="submit" value="Record Customer">        
     </form>
 
     <form action="customer.html">

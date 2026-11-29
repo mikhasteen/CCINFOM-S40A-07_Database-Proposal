@@ -1,7 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import = "com.dao.customerDAO" %>
-<%@ page import="java.util.*" %>
-<!-- <%@ page import="java.sql.Date" %> -->
+<%@ page import = "com.dao.CustomerDAO" %>
+<%@ page import = "com.util.FormatUtil"%>
 <%@ page import="java.sql.*" %>
 
 <!DOCTYPE html>
@@ -17,6 +16,7 @@
         String var_middle_name = request.getParameter("customer_middle_name");
         String var_last_name = request.getParameter("customer_last_name");
         String var_phone_number = request.getParameter("phone_number");
+        String var_country_code = request.getParameter("country_code")
         String var_email = request.getParameter("email");
         String var_passport_number = request.getParameter("passport_number");
         String var_nationality = request.getParameter("nationality");
@@ -24,34 +24,81 @@
         String var_membership_status = request.getParameter("membership_status");
 
         int status = -1;
+        String comment = "";
 
         try{
-            //clear out any possible left over fields 
-            C.setfirst_name(var_first_name.trim());
+            //required fields 
+            if( var_first_name == null || var_first_name.trim().isEmpty() ||
+                var_last_name == null || var_last_name.trim().isEmpty() ||
+                var_nationality == null || var_nationality.trim().isEmpty() ||
+                var_birthday == null || var_birthday.trim().isEmpty()){
 
-            //allow middle name to be nulled 
-            if(var_middle_name == null || var_middle_name.trim().isEmpty()){
-                C.setmiddle_name(var_middle_name.trim());
+                    comment="Please fill out the required fields";
             }
             else{
-                C.setmiddle_name(var_middle_name.trim());
+                //clean phone, email, passport so they store in 1 format
+                String phone = FormatUtil.phoneformat(var_country_code, var_phone_number);
+                String email = FormatUtil.emailformat(var_email);
+                String passport = FormatUtil.passportformat(var_passport_number);
+
+                //make sure the membership is valid
+                boolean valid_membership =  var_membership_status !=null 
+                                            && (var_membership_status.equals("Regular")
+                                            || var_membership_status.equals("Silver")
+                                            || var_membership_status.equals("Gold")
+                                            || var_membership_status.equals("Platinum"));
+
+                //make sure its the right format
+                Date birthday = Date.valueOf(var_birthday.trim());
+
+                //make sure the bday is before the current date 
+                if(!birthday.toLocalDate().isBefore(java.time.LocalDate.now())){
+                    comment = "This birthday does not exist";
+                }
+
+                C.setfirst_name(var_first_name.trim());
+                if(var_middlename == null || var_middle_name.trim().isEmpty()){
+                    C.setMiddle_name(null);
+                }
+                else{
+                    C.setmiddle_name(var_middle_name.trim());
+                }
+
+                C.setlast_name(var_last_name.trim());
+                C.setphone_number(var_phone_number.trim());
+                C.setemail(var_email.trim());
+                C.setpassport_number(var_passport_number.trim());
+                C.setnationality(var_nationality.trim());
+                C.setbirthday(Date.valueOf(var_birthday.trim()));
+                C.setmembership_status(var_membership_status);
+
+                status = new CustomerDAO().addCustomer(C);
+                if(status <= 0){
+                    comment = "could not save";
+                }
             }
-
-            C.setlast_name(var_last_name.trim());
-            C.setphone_number(var_phone_number.trim());
-            C.setemail(var_email.trim());
-            C.setpassport_number(var_passport_number.trim());
-            C.setnationality(var_nationality.trim());
-            C.setbirthday(Date.valueOf(var_birthday.trim()));
-            C.setmembership_status(var_membership_status);
-
-            status = new customerDAO().addCustomer(C);
         } catch(NullPointerException e){
-            String comment = "Please fill in all required fields.";
+            comment = "Please fill in all required fields.";
         } catch(IllegalArgumentException e){
-            String comment = "Invalid birthday.";
-        } catch(SQLException e){
-            String comment = "Could not save";
+            comment = "Invalid birthday.";
+        } catch(SQLIntegrityConstraintViolationException e){
+            //email, phone number, and passport MUST all be UNIQUE 
+            comment = String.valueOf(e.getMessage());
+            if(comment.contains("passport_number")){
+                comment = "The passport number already exist";
+            }
+            else if(comment.contains("email")){
+                comment = "This email already exist";
+            }
+            else if(comment.contains("phone_number")){
+                comment = "This phone number already exist";
+            }
+            else{
+                comment = "this record already exist";
+            }
+        }catch(SQLException e){
+            e.printStackTrace();
+            comment = "Could not save: " + e.getMessage();
         }
 
         if(status > 0) {
