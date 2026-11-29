@@ -1,0 +1,42 @@
+body{
+    font-family: 'Arapey';
+    background-color: #e5feff;
+    margin: 0;
+}
+
+.navbar{
+    background-color: #034b8c;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 30px;
+}
+
+.nav-left{
+    display: flex;
+    gap: 10px;
+}
+
+.nav-right{
+    display: flex;
+    gap: 50px;
+}
+
+.nav-right h3 i{
+    margin-right: 7px;
+}
+
+/* navigation stuff */
+
+.intro{
+    width: 100%;
+}
+
+.intro img{
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
