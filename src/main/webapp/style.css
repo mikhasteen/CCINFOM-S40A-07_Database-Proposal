@@ -3,11 +3,15 @@
     padding: 0;
     box-sizing: border-box;
 
-    font-family: 'Fredoka';
+    font-family: 'Cambria', serif;
     text-decoration: none;
     scroll-behavior: smooth;
     list-style-type: none;
     
+}
+
+body{
+    background-color: #e5feff;
 }
 
 header{
@@ -35,17 +39,10 @@ header{
 .left-navbar h1{
     font-size: 2rem;
     font-weight: 500;
-    white-space: nonwrap;
+    white-space: nowrap;
 }
 
-.right-navbar a{
-    position: relative;
-    color: white;
-    white-space: nonwrap;
-    padding-bottom: 4px;
-}
-
-.left-navbar h1 i{
+.left-navbar i{
     margin-right: 6px;
 }
 
@@ -59,10 +56,6 @@ header{
     color: white;
     white-space: nonwrap;
     padding-bottom: 4px;
-}
-
-.right-navbar a i{
-    margin-right: 7px;
 }
 
 .right-navbar a i{
@@ -101,19 +94,9 @@ header{
     object-fit: cover;
 }
 
-/* .intro{
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 6rem 5% 2rem;
-    color:#034b8c;
-} */
-
 .intro{
     padding: 7rem 5% 2rem;
+    color: white;
 }
 
 .intro-box{
@@ -123,12 +106,26 @@ header{
     text-align: center;
 }
 
-.intro h3{
+.intro-box h3{
     font-size: 1.5rem;
     font-weight: 400;
+    color: #b5d4f4; 
 }
 
-.intro h1{
+.intro-box h1{
+    font-size: 4rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.intro-box p{
+    font-size: 1.2rem;
+    color: #e6f1fb;
+    margin-bottom: 2rem;
+}
+
+/* .intro h1{
     font-size: 4rem;
     font-size: 500;
     margin-bottom: 1rem;
@@ -137,7 +134,7 @@ header{
 .intro p{
     font-size: 1.2rem;
     margin-bottom: 2rem;
-}
+} */
 
 .records{
     padding: 4rem 5% 5rem;
@@ -159,7 +156,7 @@ header{
     margin: 0 auto;
 }
 
-.card-action{
+.action-card{
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -214,4 +211,148 @@ header{
 
 .action-card:hover p{
     color: #e6f1fb;
+}
+
+body{
+    background-color: #e5feff;
+}
+
+.record-management{
+    padding: 7rem 5% 3rem;
+    min-height: 100vh;
+}
+
+.page-title{
+    text-align: center;
+    color:#034b8c;
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.back-form{
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.back-btn{
+    padding: 0.6rem 2rem;
+    background-color: #034b8c;
+    color: white;
+    border: none;
+    border-radius: 3rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.back-btn:hover{
+    background-color: #4a9fd8;
+}
+
+.form-card{
+    background: white;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem;
+    border: 2px solid #034b8c;
+    border-radius: 2rem;
+}
+
+.back-form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.form-card{
+    background: white;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem;
+    border: 2px solid #034b8c;
+    border-radius: 2rem;
+}
+
+.form-grid{
+    display: grid;
+    grid-template-columns: column;
+    gap: 0.35rem;
+}
+
+.form-group.full{
+    grid-column: 1/-1;
+}
+
+.form-group label{
+    color: #034b8c;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.form-group input, .form-group select{
+    width:100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #b5d4f4;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: white;
+}
+
+.form-group input:focus, .form-group select:focus{
+    outline:none;
+    border-color: #4a9fd8;
+    box-shadow: 0 0 0 3px rgba(74, 159, 216, 0.25);
+}
+
+.phone-row{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.phone-row select{
+    width: 45%
+}
+
+.phone-row input{
+    flex: 1;
+}
+
+.form-actions{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.form-btn{
+    padding: 0.6rem 2 rem;
+    background-color: #034b8c;
+    color:white;
+    border: 2px solid #034b8c;
+    border-radius: 3rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.form-btn:hover{
+    background-color: #4a9fd8;
+    border-color: #034b8c;
+}
+
+.form-btn.secondary{
+    background-color: white;
+    color:#034b8c;
+}
+
+.form-btn.secondary:hover{
+    background-color: #034b8c;
+    color:white;
+    border-color: #034b8c;
+}
+
+@media (max-width: 700px){
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
 }
