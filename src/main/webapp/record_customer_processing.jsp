@@ -51,30 +51,42 @@
                 //make sure its the right format
                 Date birthday = Date.valueOf(var_birthday.trim());
 
-                //make sure the bday is before the current date 
-                if(!birthday.toLocalDate().isBefore(java.time.LocalDate.now())){
+                if(phone == null){
+                    comment = "Invalid phone number";
+                }
+                else if(email == null){
+                    comment = "Invalid email format";
+                }
+                else if(passport == null){
+                    comment = "Invalid passport number";
+                }
+                else if(!valid_membership){
+                    comment = "Invalid membership status";
+                }
+                else if (!birthday.toLocalDate().isBefore(java.time.LocalDate.now())){
                     comment = "This birthday does not exist";
                 }
-
-                C.setfirst_name(var_first_name.trim());
-                if(var_middle_name == null || var_middle_name.trim().isEmpty()){
-                    C.setmiddle_name(null);
-                }
                 else{
-                    C.setmiddle_name(var_middle_name.trim());
-                }
+                    C.setfirst_name(var_first_name.trim());
+                    if(var_middle_name == null || var_middle_name.trim().isEmpty()){
+                        C.setmiddle_name(null);
+                    }
+                    else{
+                        C.setmiddle_name(var_middle_name.trim());
+                    }
 
-                C.setlast_name(var_last_name.trim());
-                C.setphone_number(var_phone_number.trim());
-                C.setemail(var_email.trim());
-                C.setpassport_number(var_passport_number.trim());
-                C.setnationality(var_nationality.trim());
-                C.setbirthday(Date.valueOf(var_birthday.trim()));
-                C.setmembership_status(var_membership_status);
+                    C.setlast_name(var_last_name.trim());
+                    C.setphone_number(phone);
+                    C.setemail(email);
+                    C.setpassport_number(passport);
+                    C.setnationality(var_nationality);
+                    C.setbirthday(birthday);
+                    C.setmembership_status(var_membership_status);
 
-                status = new CustomerDAO().addCustomer(C);
-                if(status <= 0){
-                    comment = "could not save";
+                    status = new CustomerDAO().addCustomer(C);
+                    if(status <= 0){
+                        comment = "could not save";
+                    }
                 }
             }
         } catch(NullPointerException e){

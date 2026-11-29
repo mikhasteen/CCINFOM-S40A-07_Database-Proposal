@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import = "com.dao.customerDAO" %>
-<%@ page import = "com.util.*"%>
-<%@ page import="java.util.*" %>
+<%@ page import = "com.dao.CustomerDAO" %>
+<%@ page import = "com.util.FormatUtil"%>
+<%@ page import = "com.model.Customer"%>
 <%@ page import="java.sql.*" %>
 
 <!DOCTYPE html>
@@ -13,94 +13,118 @@
 <body>
     <jsp:useBean id="C" class="com.model.Customer" scope="session" />
     <%
-        String var_customer_id = request.getParameter("customer_id");
-        String var_phone_number = request.getParameter("phone_number");
-        String var_email = request.getParameter("email");
-        String var_passport_number = request.getParameter("passport_number");
-        String var_membership_status = request.getParameter("membership_status");
+       String var_id = request.getParameter("customer_id");
+       String var_country_code = request.getParameter("country_code");
+       String var_phone_number = request.getParameter("phone_number");
+       String var_email = request.getParameter("email");
+       String var_membership_status = request.getParameter("membership_status");
 
-        int status = -1;
+       boolean update = false;
+       String comment = "";
 
-        try{
-            String comment = "";
-            int customer_id = Integer.parseInt(var_customer_id.trim());
+       try{
+        if(var_id == null || var_id.trim().isEmpty()){
+            comment = "Please enter a customer ID";
+        }
+        else{
+            int customer_id = Integer.parseInt(var_id.trim());
+            CustomerDAO dao = new CustomerDAO();
 
-            //clean phone, email, passport so they store in 1 format
-            String phone = FormatUtil.phoneformat(var_phone_number);
-            String email = FormatUtil.emailformat(var_email);
-            String passport = FormatUtil.passportformat(var_passport_number);
+            Customer c = dao.getCustomerById(customer_id);
 
-            if(phone == null){
-                comment = "Phone number start with '+'";
-            }
-            else if(email == null){
-                comment = "Please input a valid email address"
-            }
-            else if(passport == null){
-                comment = "Passport number must be 6-9 letters or digits long";
-            }
-            else if (!var_membership_status.equals("Regular") &&
-                    !var_membership_status.equals("Silver") &&
-                    !var_membership_status.equals("Gold") && 
-                    !var_membership_status.equals("Platinum"));
-            }else{
-                //clear out any possible left over fields 
-                C.setfirst_name(var_first_name.trim());
-
-                //allow middle name to be nulled 
-                if(var_middle_name == null || var_middle_name.trim().isEmpty()){
-                    C.setmiddle_name(var_middle_name.trim());
-                }
-                else{
-                    C.setmiddle_name(var_middle_name.trim());
-                }
-
-                C.setcustomer_id(customer_id);
-                C.setphone_number(var_phone_number.trim());
-                C.setemail(var_email.trim());
-                C.setpassport_number(var_passport_number.trim());
-                C.setmembership_status(var_membership_status);
-
-                boolean update = new CustomerDAO().updateCustomer(C);
-                if(update){
-                    status = 1;
-                }
-                else{
-                    String comment = "No customer found with ID " +customer_id + ".";
-                }
-        }catch(NullPointerException e){
-            String comment = "Please fill in all required fields.";
-
-        } catch(SQLIntegrityConstraintViolationException e){
-            String display ="";
-
-            //email, phone number, and passport MUST all be UNIQUE 
-            String msg = String.valueOf(e.getMessage());
-            if(msg.contains("passsport_number")){
-                display = "The passport number already exist";
-            }
-            else if(msg.contains("email")){
-                display = "This email already exist";
-            }
-            else if(msg.contains("phone_number")){
-                display = "This phone number already exist";
+            if(c == null){
+                comment = "Cusstomer not found";
             }
             else{
-                display = "this record already exist";
+                boolean change = false;
+
+                //phone
+                if(var_phone_number != null && !var_phone_number.trim().isEmpty()){
+                    String phone = FormatUtil.phoneformat(var_country_code, var_phone_number);
+                    if(phone == null){
+                        comment = "Invalid phone number";
+                    }
+                    else{
+                        c.setphone_number(phone);
+                        change = true;
+                    }
+                }
+
+                //email
+                if(comment.isEmpty() && var_email != null && !var_email.trim().isEmpty()){
+                    String email = FormatUtil.emailformat(var_email);
+                    if(email == null){
+                        comment = "Invalid email format";
+                    }
+                    else{
+                        c.setemail(email);
+                        change = true;
+                    }
+                }
+
+                //membership 
+                if(comment.isEmpty() && var_membership_status !=null && !var_membership_status.trim().isEmpty()){
+                    if( var_membership_status.equals("Regular")
+                        || var_membership_status.equals("Silver")
+                        || var_membership_status.equals("Gold")
+                        || var_membership_status.equals("Platinum")){
+                        c.setmembership_status(var_membership_status);
+                        change = true;
+                }
+                else{
+                    comment = "Invalid membership status";
+                }
             }
-        }catch(SQLException e){
-            e.printStackTrace();
-            String comment = "Could not save: " + e.getMessage();
+
+                //save if nothing was invalid
+                if(comment.isEmpty()){
+                    if(!change){
+                        comment = "Nothing to update";
+                    }
+                    else{
+                        update = dao.updateCustomer(c);
+                        if(!update){
+                            comment = "could not save";
+                        }
+                    }
+                }
+            }
         }
-        if(status > 0) {
+    } catch(NumberFormatException e){
+        comment = "Invalid customer ID";
+    } catch (SQLIntegrityConstraintViolationException e){
+        //email and phone number has to be UNIQUE
+        comment = String.valueOf(e.getMessage());
+        if(comment.contains("email")){
+            comment = "This email already exist";
+        }
+        else if(comment.contains("phone_number")){
+            comment = "This phone number already exist";
+        }
+        else{
+            comment = "This record alreaday exist";
+        }
+    } catch(SQLException e){
+        e.printStackTrace();
+        comment = "Could not save: " + e.getMessage();
+    }
+
+        if(update){
     %>
-            <h1>Recording Flight Successful</h1>
+            <h1>Update Customer Successful</h1>
+            <p>Customer Id: <%=var_id%></p>
     <%
         } else {
     %>
-            <h1>Recording Flight Unsuccessful</h1>
+            <h1>Update Customer Unsuccessful</h1>
+            <p><%= comment %></p>
     <%
         }
     %>
+    
+    <form action="customer.html">
+        <button type="submit">Back</button>
+    </form>
+   
 </body>
 </html>
