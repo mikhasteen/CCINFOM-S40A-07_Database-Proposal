@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Record Reservation</title>
+</head>
+<body>
+  <h1>Record Reservation</h1>
+
+  <form action="record_reservation_processing.jsp" method="post">
+    <p>
+      <label for="customer_id">Customer ID:</label><br>
+      <input type="number" id="customer_id" name="customer_id" min="1" required>
+    </p>
+
+    <p>
+      <label for="flight_code">Flight Code:</label><br>
+      <input type="text" id="flight_code" name="flight_code" maxlength="10" required>
+    </p>
+
+    <p>
+      <label for="seat_code">Seat Code:</label><br>
+      <input type="text" id="seat_code" name="seat_code" maxlength="3" required>
+    </p>
+
+    <p>
+      <label for="travel_class">Travel Class:</label><br>
+      <select id="travel_class" name="travel_class" required>
+        <option value="Economy" selected>Economy</option>
+        <option value="Business">Business</option>
+        <option value="First">First Class</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="payment_status">Payment Status:</label><br>
+      <select id="payment_status" name="payment_status" required>
+        <option value="Pending" selected>Pending</option>
+        <option value="Paid">Paid</option>
+      </select>
+    </p>
+
+    <button type="submit">Save Reservation</button>
+  </form>
+
+  <p><a href="reservation.html">Back to Reservation Menu</a></p>
+</body>
+</html>
