@@ -1,11 +1,13 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import = "com.model.Flight" %>
+<%@ page import = "com.dao.FlightDAO" %>
 <%@ page import="java.util.*" %>
 
 <!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Record Flight</title>
+    <title>Delete Flight</title>
 </head>
 <body>
     <jsp:useBean id="F" class="com.model.Flight" scope="session" />
@@ -13,7 +15,8 @@
         String var_flight_code = request.getParameter("flight_code");
         F.flight_code = var_flight_code;
 
-        int status = F.delete_flight();
+        FlightDAO DAO = new FlightDAO();
+        int status = DAO.delete_flight(F);
 
         if(status == 1) {
     %>

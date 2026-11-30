@@ -25,18 +25,11 @@
         <img src="images/plane_background.png" alt="Plane Flying">
     </div>
 
-    <!-- <section class="intro">
-        <div class = "intro-box">
-            <h3>Welcome to</h3>
-            <h1>Flight Booking</h1>
-            <p>Manage customers, flights, reservations, and airlines in one place</p>
-        </div>
-    </section> -->
-
     <div class="record-management">
         <h2 class="page-title">Record Customer</h2>
 
-        <form action="record_customer_processing.jsp method=post" class="form-card">
+        <form action="record_customer_processing.jsp" method="post" class="form-card">
+            <div class="form-grid">
             <div class="form-group">
                 <label for="customer_first_name">First Name</label>
                 <input type="text" id="customer_first_name" name="customer_first_name" required>
@@ -99,12 +92,63 @@
                     <option value="Platinum">Platinum</option>
                 </select>
             </div>
-        </form>
-    </div>
+        </div>
 
-    <div class="form-actions">
-        <a href="customer.html" class="form-btn secondary">Back</a>
-        <button type="submit" class="form-btn">Record Customer</button>
-    </div>
+        <div class="form-actions">
+            <a href="customer.html" class="form-btn secondary">Back</a>
+            <button type="submit" class="form-btn">Record Customer</button>
+        </div>
+    </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result");
+
+    const message ={
+        success: "Customer recorded successfully",
+        missing: "Plese fill in all required fields",
+        phone: "Invalid phone number",
+        email: "Invalid email format",
+        passport: "Invalid passport number",
+        membership: "Invalid membership status",
+        birthday: "Invalid birthday",
+        dup_email: "This email already exist",
+        dup_phone: "This phone number already exist",
+        dup_passport: "This passport number already exist",
+        dup: "This record already exists",
+        failed: "Could not save the customer"
+    };
+
+    if(result){
+        const toast = document.getElementById("toast");
+        let text = message[result];
+        if(!text){
+            text = "Something went wrong";
+        }
+
+        if(result == "success"){
+            const id = params.get("id");
+            if(id && /^[0-9]+$/.test(id)){
+                text = text + " (ID " + id + ")";
+            }
+            toast.classList.add("success");
+        }
+        else{
+            toast.classList.add("error");
+        }
+
+        toast.textContent = text;
+        toast.classList.add("show");
+
+        setTimeout(function(){
+            toast.classList.remove("show");
+        }, 4000);
+
+        history.replaceState(null, " ", "record_customer.html");
+    }
+</script>
+
 </body>
 </html>

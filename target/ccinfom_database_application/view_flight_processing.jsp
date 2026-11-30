@@ -1,5 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import = "com.dao.FlightDAO" %>
+<%@ page import = "com.model.Flight"%>
 <%@ page import="java.util.*" %>
+<%@ page import="java.sql.*" %>
 
 <!DOCTYPE html>
 <html>
@@ -8,39 +11,70 @@
     <title>View Flights</title>
 </head>
 <body>
-    <jsp:useBean id="F" class="com.model.Flight" scope="page" />
     <%
         String var_status = request.getParameter("status");
-        F.view_flight(var_status);
-    %>
-    <table>
-        <tr>
-            <th>Flight Code</th>
-            <th>Airline Code</th>
-            <th>Origin</th>
-            <th>Destination</th>
-            <th>Departure</th>
-            <th>Arrival</th>
-            <th>Base Fare</th>
-            <th>Status</th>
-            <th>Capacity</th>
-        </tr>
-    <%
-        for(int i=0; i<F.flight_codeList.size(); i++) {
-    %>
-            <tr>
-                <td><%=F.flight_codeList.get(i)%></td>
-                <td><%=F.airline_codeList.get(i)%></td>
-                <td><%=F.originList.get(i)%></td>
-                <td><%=F.destinationList.get(i)%></td>
-                <td><%=F.departureList.get(i)%></td>
-                <td><%=F.arrivalList.get(i)%></td>
-                <td><%=F.base_fareList.get(i)%></td>
-                <td><%=F.statusList.get(i)%></td>
-                <td><%=F.capacityList.get(i)%></td>
-            </tr>
-    <%
+        
+        List<Flight> flight = null;
+        String comment = "";
+
+        try{
+            FlightDAO DAO = new FlightDAO();
+            if("Scheduled".equals(var_status) || "Delayed".equals(var_status)
+                || "Cancelled".equals(var_status) || "Completed".equals(var_status)){
+                    flight = DAO.getFlightByStatus(var_status);
+                }
+                else{
+                    flight = DAO.getAllFlights();
+                }
+        } catch(SQLException e)
+        {
+            e.printStackTrace();
+            comment = "could not load flight: " + e.getMessage();
         }
+
+        if(!comment.isEmpty())
+        {
+    %>
+            <p><%= comment %></p>
+    <%
+        } else if (flight.isEmpty())
+        {
+    %>
+            <p>No flights found></p>
+    <%
+        } else
+        {
+    %>
+        <table>
+            <tr>
+                <th>Flight Code</th>
+                <th>Airline Code</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Base Fare</th>
+                <th>Status</th>
+                <th>Capacity</th>
+            </tr>
+        <%
+            for(int i = 0; i < flight.size(); i++){
+                Flight f = flight.get(i);
+        %>
+                <tr>
+                    <td><%= f.getflight_code() %></td>
+                    <td><%= f.getairline_code() %></td>
+                    <td><%= f.getorigin() %></td>
+                    <td><%= f.getdestination() %></td>
+                    <td><%= f.getdeparture() %></td>
+                    <td><%= f.getarrival() %></td>
+                    <td><%= f.getbase_fare() %></td>
+                    <td><%= f.getstatus() %></td>
+                    <td><%= f.getcapacity() %></td>
+                </tr>
+        <%
+            }
+    }   
     %>
     </table>
 

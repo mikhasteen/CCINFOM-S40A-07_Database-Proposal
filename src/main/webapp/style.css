@@ -36,7 +36,7 @@ header{
     flex-shrink: 0;
 }
 
-.left-navbar h1{
+.left-navbar h2{
     font-size: 2rem;
     font-weight: 500;
     white-space: nowrap;
@@ -54,7 +54,7 @@ header{
 .right-navbar a{
     position: relative;
     color: white;
-    white-space: nonwrap;
+    white-space: nowrap;
     padding-bottom: 4px;
 }
 
@@ -75,7 +75,6 @@ header{
 
 .right-navbar a:hover::after{
     width: 100%;
-    background-color: white;
 }
 
 .background{
@@ -96,7 +95,6 @@ header{
 
 .intro{
     padding: 7rem 5% 2rem;
-    color: white;
 }
 
 .intro-box{
@@ -125,16 +123,20 @@ header{
     margin-bottom: 2rem;
 }
 
-/* .intro h1{
-    font-size: 4rem;
-    font-size: 500;
-    margin-bottom: 1rem;
+.intro-btn{
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    border: 2px solid white;
+    border-radius: 3rem;
+    color: white;
+    font-weight: 500;
+    transition: 0.2s ease-in-out;
 }
 
-.intro p{
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-} */
+.intro-btn:hover{
+    background-color: white;
+    color:#034b8c;
+}
 
 .records{
     padding: 4rem 5% 5rem;
@@ -152,11 +154,11 @@ header{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 2rem;
-    max-width: 100px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
-.action-card{
+/* .action-card{
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -166,14 +168,11 @@ header{
     border: 2px solid #034b8c;
     border-radius: 2rem;
     transition: 0.2s ease-in-out;
-}
+} */
 
-.action-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 2rem;
-    max-width: 1000px;
-    margin: 0 auto;
+.action-grid.two-col{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 750px;
 }
 
 .action-card{
@@ -194,11 +193,12 @@ header{
 }
 
 .action-card h3{
+    font-size: 1.2rem;
     font-weight: 500;
 }
 
 .action-card p{
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #444;
 }
 
@@ -209,12 +209,12 @@ header{
     box-shadow: 0 0 20px #4a9fd8;
 }
 
-.action-card:hover p{
-    color: #e6f1fb;
+.action-card:hover i{
+    color: #85b7eb;
 }
 
-body{
-    background-color: #e5feff;
+.action-card:hover p{
+    color: #e6f1fb;
 }
 
 .record-management{
@@ -259,24 +259,16 @@ body{
     border-radius: 2rem;
 }
 
-.back-form{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-
-.form-card{
-    background: white;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem 2.5rem;
-    border: 2px solid #034b8c;
-    border-radius: 2rem;
-}
-
 .form-grid{
     display: grid;
-    grid-template-columns: column;
+    grid-template-columns: 1fr 1fr;
     gap: 0.35rem;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem
 }
 
 .form-group.full{
@@ -325,11 +317,15 @@ body{
 }
 
 .form-btn{
-    padding: 0.6rem 2 rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    padding: 0.6rem 2rem;
     background-color: #034b8c;
     color:white;
     border: 2px solid #034b8c;
-    border-radius: 3rem;
+    border-radius: 5rem;
     font-size: 1rem;
     cursor: pointer;
     transition: 0.2s ease-in-out;
@@ -351,8 +347,47 @@ body{
     border-color: #034b8c;
 }
 
+/* .action-grid.two-col{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 750px;
+} */
+
 @media (max-width: 700px){
     .form-grid{
         grid-template-columns: 1fr;
     }
+}
+
+@media (max-width: 600px){
+    .action-grid.two-col{
+        grid-template-columns: 1fr;
+    }
+}
+
+.toast{
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 0.9rem 1.8rem;
+    border-radius: 3rem;
+    color: white;
+    font-size: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+    z-index: 2000;
+}
+
+.toast.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.success{
+    background-color: #2e935b;
+}
+
+.toast.error{
+    background-color: #d64545;
 }

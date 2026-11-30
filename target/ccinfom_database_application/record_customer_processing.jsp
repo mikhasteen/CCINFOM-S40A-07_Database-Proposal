@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import = "com.dao.CustomerDAO" %>
+<%@ page import = "com.mode.Customer" %>
 <%@ page import = "com.util.FormatUtil"%>
 <%@ page import="java.sql.*" %>
 
@@ -10,7 +11,7 @@
     <title>Record Customer</title>
 </head>
 <body>
-    <jsp:useBean id="C" class="com.model.Customer" scope="session" />
+    <jsp.useBean id="C" class="com.model.Customer" scope="session"/>
     <%
         String var_first_name = request.getParameter("customer_first_name");
         String var_middle_name = request.getParameter("customer_middle_name");

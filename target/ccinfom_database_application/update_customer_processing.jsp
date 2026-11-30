@@ -8,10 +8,24 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Update Customer</title>
 </head>
 <body>
-    <jsp:useBean id="C" class="com.model.Customer" scope="session" />
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
+
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+        </div>
+    </header>
+    
     <%
        String var_id = request.getParameter("customer_id");
        String var_country_code = request.getParameter("country_code");
@@ -108,23 +122,26 @@
         e.printStackTrace();
         comment = "Could not save: " + e.getMessage();
     }
+%>
+    <div class="record-management">
+        <div class="result-card">
+            <% if(update){ %>
+                <i class="fa-solid fa-circle-check result-icon success"></i>
+                <h2>Customer Updated</h2>
+                <p>Customer ID: <%= status %></p>
+            <% } else{ %>
+                <i class="fa-solid fa-circle-xmark result-icon error"></i>
+                <h2>Customer Update Unsuccessful</h2>
+                <p><%= comment %></p>
 
-        if(update){
-    %>
-            <h1>Update Customer Successful</h1>
-            <p>Customer Id: <%=var_id%></p>
-    <%
-        } else {
-    %>
-            <h1>Update Customer Unsuccessful</h1>
-            <p><%= comment %></p>
-    <%
-        }
-    %>
-    
-    <form action="customer.html">
-        <button type="submit">Back</button>
-    </form>
-   
+                <div class="result-action">
+                    <a href="customer.html" class="form-btn secondary">Back</a>
+                    <a href="update_customer.jsp" class="form-btn">Try Again</a>
+                </div>
+            <% 
+                } 
+            %>
+        </div>
+    </div>
 </body>
 </html>

@@ -1,7 +1,10 @@
+com\dao\ReservationDAO.class
 com\model\Airline.class
 com\model\Flight.class
+com\model\Reservation.class
 com\util\DBConnection.class
 com\util\CountryCode.class
+com\dao\FlightDAO.class
 com\util\FormatUtil.class
 com\model\Customer.class
 com\dao\CustomerDAO.class
