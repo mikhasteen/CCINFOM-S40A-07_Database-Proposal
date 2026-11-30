@@ -217,7 +217,8 @@ header{
     color: #e6f1fb;
 }
 
-.record-management, .update-management, .delete-management, .view-management, .reports-management{
+.record-management, .update-management, .delete-management, 
+.view-management, .reports-management, .customer-management{
     padding: 7rem 5% 3rem;
     min-height: 100vh;
 }
@@ -484,4 +485,32 @@ header{
 
 .form-btn{
     white-space: nowrap;
+}
+
+.report-note{
+    text-align: center;
+    color: #034b8c;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+.airline-title{
+    text-align: cetner;
+    color: #034b8c;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin: 1.5rem 0 0.8rem;
+}
+
+.report-table{
+    margin-bottom: 2rem;
+}
+
+.rank-cell{
+    font-weight: 600;
+    color: #034b8c;
+}
+
+.table-wrap td.num{
+    text-align: right;
 }

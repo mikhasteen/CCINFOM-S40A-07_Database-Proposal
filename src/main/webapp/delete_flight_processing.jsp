@@ -2,35 +2,44 @@
 <%@ page import = "com.model.Flight" %>
 <%@ page import = "com.dao.FlightDAO" %>
 <%@ page import="java.util.*" %>
+<%@ page import="java.sql.*" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Delete Flight</title>
-</head>
-<body>
-    <jsp:useBean id="F" class="com.model.Flight" scope="session" />
-    <%
-        String var_flight_code = request.getParameter("flight_code");
-        F.flight_code = var_flight_code;
+<%
+    request.setCharacterEncoding("UTF-8");
 
-        FlightDAO DAO = new FlightDAO();
-        int status = DAO.delete_flight(F);
+    String var_flight_code = request.getParameter("flight_code");
 
-        if(status == 1) {
-    %>
-            <h1>Deleting Flight Successful</h1>
-    <%
-        } else {
-    %>
-            <h1>Deleting Flight Unsuccessful</h1>
-    <%
+    int status = -1;
+    String result = "";
+
+    try{
+        if(var_flight_code == null || var_flight_code.isBlank()){
+            result = "missing";
         }
-    %>
+        else{
+            
+            Flight f = new Flight();
+            f.setflight_code(var_flight_code);
 
-    <form action="flight.html">
-        <button type="submit">Back to Flight Management</button><br>
-    </form>
-</body>
-</html>
+            status = new FlightDAO().delete_flight(f);
+
+            if(status > 0)
+            {
+                result = "success";
+            } else if (status == 0)
+            {
+                result = "failed";
+            } else
+            {
+                result = "missing";
+            }
+        }
+    } catch(NumberFormatException e){
+        result = "invalid";
+    } catch(SQLException e){
+        e.printStackTrace();
+        result = "failed";
+    }
+
+    response.sendRedirect("delete_flight.jsp?result=" + result);
+%>
