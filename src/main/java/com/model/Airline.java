@@ -49,6 +49,21 @@ public class Airline {
         }
     }
 
+    public Airline() {
+    }
+
+    public Airline(String airline_code, String airline_name, String continent,
+                   String contact_no, String support_email, Integer fleet_size,
+                   String status) {
+        this.airline_code = airline_code;
+        this.airline_name = airline_name;
+        this.continent = continent;
+        this.contact_no = contact_no;
+        this.support_email = support_email;
+        this.fleet_size = fleet_size;
+        this.status = status;
+    }
+
     private Connection getConnection() throws Exception {
         return DriverManager.getConnection(
             props.getProperty("db.url"),
