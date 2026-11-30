@@ -1,54 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Record Airline</title>
+    <title>Record Airline</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <h1>Record Airline</h1>
+    <header class="header">
+        <div class="left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
 
-  <form action="record_airline_processing.jsp" method="post">
-    <p>
-      <label for="airline_code">Airline Code:</label><br>
-      <input type="text" id="airline_code" name="airline_code" maxlength="10" required>
-    </p>
+        <div class="right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
 
-    <p>
-      <label for="airline_name">Airline Name:</label><br>
-      <input type="text" id="airline_name" name="airline_name" maxlength="100" required>
-    </p>
+    <div class="background">
+        <img src="images/plane_background.png" alt="Plane Flying">
+    </div>
 
-    <p>
-      <label for="continent">Continent:</label><br>
-      <input type="text" id="continent" name="continent" maxlength="50" required>
-    </p>
+    <div class="record-management">
+        <h2 class="page-title">Record Airline</h2>
 
-    <p>
-      <label for="contact_no">Contact No.:</label><br>
-      <input type="text" id="contact_no" name="contact_no" maxlength="20" required>
-    </p>
+        <form action="record_airline_processing.jsp" method="post" class="form-card">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="airline_code">Airline Code</label>
+                    <input type="text" id="airline_code" name="airline_code" maxlength="10" placeholder="PR" required>
+                </div>
 
-    <p>
-      <label for="support_email">Support Email:</label><br>
-      <input type="email" id="support_email" name="support_email" maxlength="100" required>
-    </p>
+                <div class="form-group">
+                    <label for="airline_name">Airline Name</label>
+                    <input type="text" id="airline_name" name="airline_name" maxlength="100" placeholder="Philippine Airlines" required>
+                </div>
 
-    <p>
-      <label for="fleet_size">Fleet Size (Optional):</label><br>
-      <input type="number" id="fleet_size" name="fleet_size" min="0" step="1">
-    </p>
+                <div class="form-group">
+                    <label for="continent">Continent</label>
+                    <select id="continent" name="continent" required>
+                        <option value="" disabled selected>-- Select Continent --</option>
+                        <option value="Asia">Asia</option>
+                        <option value="North America">North America</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Oceania">Oceania</option>
+                        <option value="South America">South America</option>
+                        <option value="Africa">Africa</option>
+                    </select>
+                </div>
 
-    <p>
-      <label for="status">Status:</label><br>
-      <select id="status" name="status" required>
-        <option value="Active" selected>Active</option>
-        <option value="Inactive">Inactive</option>
-      </select>
-    </p>
+                <div class="form-group">
+                    <label for="contact_no">Contact No.</label>
+                    <input type="text" id="contact_no" name="contact_no" maxlength="20" placeholder="+63288558888" required>
+                </div>
 
-    <button type="submit">Save Airline</button>
-  </form>
+                <div class="form-group full">
+                    <label for="support_email">Support Email</label>
+                    <input type="email" id="support_email" name="support_email" maxlength="100" placeholder="support@airline.com" required>
+                </div>
 
-  <p><a href="airline.html">Back to Airline Menu</a></p>
+                <div class="form-group">
+                    <label for="fleet_size">Fleet Size (Optional)</label>
+                    <input type="number" id="fleet_size" name="fleet_size" min="0" step="1" placeholder="Number of Aircraft">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="airline.html" class="form-btn secondary">Back</a>
+                <button type="submit" class="form-btn">Record Airline</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const result = params.get("result");
+
+        const message = {
+            success: "Airline recorded successfully",
+            missing: "Please fill in all required fields",
+            invalid: "Invalid fleet size or input",
+            dup: "This airline code already exists",
+            failed: "Could not save the airline"
+        };
+
+        if (result) {
+            const toast = document.getElementById("toast");
+            let text = message[result] || "Something went wrong";
+
+            if (result === "success") {
+                toast.classList.add("success");
+            } else {
+                toast.classList.add("error");
+            }
+
+            toast.textContent = text;
+            toast.classList.add("show");
+
+            setTimeout(function () {
+                toast.classList.remove("show");
+            }, 4000);
+
+            history.replaceState(null, " ", "record_airline.html");
+        }
+    </script>
 </body>
 </html>
