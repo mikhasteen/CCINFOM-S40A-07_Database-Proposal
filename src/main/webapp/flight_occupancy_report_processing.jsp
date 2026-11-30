@@ -6,13 +6,35 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Flight Occupancy Report</title>
 </head>
 <body>
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
+
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Report</a>
+        </div>
+    </header>
+
+    <div class = "background">
+        <img src="images/plane_background.png" alt="Plane Flying">
+    </div>
+
     <%
         String var_month_year = request.getParameter("month_year");   // sent as YYYY-MM
         String error = null;
+        String report_title = "Flight Occupancy Report";
         int year = 0;
         int month = 0;
         List<FlightOccupancy> flights = null;
@@ -35,25 +57,20 @@
                 error = "Could not generate the report (check the server log).";
             }
         }
+    %>
 
-        if (error != null) {
-    %>
-            <h1>Flight Occupancy Report</h1>
-            <h2><%= error %></h2>
-    <%
-        } else {
-            String monthName = java.time.Month.of(month)
-                    .getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH);
-    %>
-            <h1>Flight Occupancy Report: <%= monthName %> <%= year %></h1>
-    <%
-            if (flights.isEmpty()) {
-    %>
+    <div class="reports-management">
+        <h2 class="page-title"><%= report_title %></h2>
+
+        <%
+            if(error != null){
+        %>
                 <p>No flights departing in this month.</p>
-    <%
+        <%
             } else {
-    %>
-                <table border="1" cellpadding="4">
+        %>
+                <div class="table-wrap">
+                    <table>
                     <tr>
                         <th>Route</th>
                         <th>Flight Code</th>
@@ -65,7 +82,7 @@
     <%
                 for (FlightOccupancy rt : routes) {
     %>
-                    <tr style="background:#eeeeee; font-weight:bold;">
+                    <tr>
                         <td><%= rt.getorigin() %> &rarr; <%= rt.getdestination() %></td>
                         <td>Route total (<%= rt.getflight_count() %> flight<%= rt.getflight_count() == 1 ? "" : "s" %>)</td>
                         <td></td>
@@ -90,19 +107,8 @@
                         }
                     }
                 }
+            }
     %>
                 </table>
-    <%
-            }
-        }
-    %>
-
-    <form action="flight_occupancy_report.jsp">
-        <button type="submit">Back</button>
-    </form>
-
-    <form action="reservation.html">
-        <button type="submit">Back to Reservation Menu</button>
-    </form>
 </body>
 </html>
