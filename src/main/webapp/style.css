@@ -419,14 +419,23 @@ header{
     background: white;
 }
 
-.table-wrap{
-    max-width: 1200px;
+/* .table-wrap{
+    max-width: 1250px;
     margin: 0 auto;
     background: white;
-    border: 2px solid #034b8c;
-    border-radius: 2rem;
     padding: 1rem;
     overflow-x: auto;
+    border-radius: 1rem;
+} */
+
+.table-wrap{
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    background: white;
+    padding: 0;
+    overflow-x: auto;
+    border-radius: 1rem;
 }
 
 .table-wrap table{

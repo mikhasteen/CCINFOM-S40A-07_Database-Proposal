@@ -37,7 +37,7 @@
 
         <form action="view_customer_processing.jsp" method="post" class="form-card">
              <div class="form-group">
-                <label for="membership_status">Membership Status (leave blank to keep current)</label>
+                <label for="membership_status">Membership Status</label>
                 <select id="membership_status" name="membership_status">
                     <option value ="" disabled selected> -- Option -- </option>
                     <option value="Regular">Regular</option>

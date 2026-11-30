@@ -36,7 +36,7 @@
     %>
 
     <div class="delete-management">
-        <h2 class="page-title">Update Customer</h2>
+        <h2 class="page-title">Delete Customer</h2>
         
         <form action="delete_customer_processing.jsp" method="post" class="form-card">
             <div class="form-grid">
