@@ -3,24 +3,15 @@
 <%@ page import = "com.model.Customer"%>
 <%@ page import="java.sql.*" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Record Customer</title>
-</head>
-<body>
-    <jsp:useBean id="C" class="com.model.Customer" scope="session" />
     <%
-        String var_id = request.getParameter("customer_id");
+        request.setCharacterEncoding("UTF-8");
 
-        boolean delete = false;
-        String comment= "";
-        String name = "";
+        String var_id = request.getParameter("customer_id");
+        String result = "";
 
         try{
             if(var_id == null || var_id.trim().isEmpty()){
-                comment = "Please enter a customer ID";
+                result = "missing";
             }
             else{
                 int customer_id = Integer.parseInt(var_id.trim());
@@ -29,36 +20,26 @@
                 Customer c = dao.getCustomerById(customer_id);
 
                 if(c == null){
-                    comment = "Customer not found";
+                    result = "notfound";
                 }
                 else{
-                    name = c.getfirst_name() + " " + c.getlast_name();
-                    delete = dao.deleteCustomer(customer_id);
-                    if(!delete){
-                        comment = "could not delete";
+                    boolean delete = dao.deleteCustomer(customer_id);
+                    if(delete){
+                        result = "success";
+                    }
+                    else{
+                        result="failed";
                     }
                 }
             }
         } catch(NumberFormatException e){
-            comment = "Invalid customer ID";
+            result = "invalid";
         } catch(SQLIntegrityConstraintViolationException e){
-            comment = "Cannot delete this customer";
+            result = "inuse";
         } catch(SQLException e){
             e.printStackTrace();
-            comment = "Could not delete: " + e.getMessage();
+            result = "failed";
         }
 
-        if(delete) {
+        response.sendRedirect("delete_customer.jsp?result=" + result);
     %>
-            <h1>Delete Successful</h1>
-            <p>Customer Id: <%=delete%></p>
-    <%
-        } else {
-    %>
-            <h1>Delete Unsuccessful</h1>
-            <p><%= comment %></p>
-    <%
-        }
-    %>
-</body>
-</html>

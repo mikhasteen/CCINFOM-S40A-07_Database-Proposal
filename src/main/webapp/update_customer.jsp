@@ -9,9 +9,10 @@
     <title>Update Customer</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
      <header class = "header">
         <div class = "left-navbar">
             <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
@@ -22,6 +23,7 @@
             <a href="reservation.html">Reservation</a>
             <a href="flight.html">Flight</a>
             <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
         </div>
     </header>
 
@@ -33,7 +35,7 @@
         List<Customer> customers = new CustomerDAO().getAllCustomers();
     %>
 
-    <div class="record-management">
+    <div class="update-management">
         <h2 class="page-title">Update Customer</h2>
         
         <form action="update_customer_processing.jsp" method="post" class="form-card">
@@ -44,7 +46,7 @@
                             <option value="" disabled selected> -- Select Customer --</option>
                             <% 
                                 for(int i = 0; i < customers.size(); i++){
-                                    Customer c=cutomers.get(i);
+                                    Customer c = customers.get(i);
                                     String middle ="";
                                     if(c.getmiddle_name() != null && !c.getmiddle_name().isEmpty()){
                                         middle = c.getmiddle_name() + " ";
@@ -60,9 +62,9 @@
                 </div>
 
                 <div class="form-group full">
-                <label for="phone_number">Phone Number (leave black to keep current)</label>
+                    <label for="phone_number">Phone Number (leave blank to keep current)</label>
                 <div class="phone-row">
-                    <select id="country_code" name="country_code" required>
+                    <select id="country_code" name="country_code">
                         <option value ="" disabled selected> -- Country Code -- </option>
                         <option value = "+63">Philippines (+63)</option>
                         <option value = "+1">United States (+1)</option>
@@ -72,24 +74,25 @@
                         <option value = "+46">Sweden (+46)</option>
                     </select>
                     <input  type="tel" id="phone_number" name="phone_number" minlength="7" maxlength="12"
-                                    pattern="[0-9]{7,12}" placeholder="9171234567" required>
+                                    pattern="[0-9]{7,12}" placeholder="9171234567">
                 </div>
             </div>
 
             <div class="form-group full">
-                <label for="email">Email (leave black to keep current)</label>
-                <input type="email" id="email" name="email" required placeholder="sample@example.com">
+                <label for="email">Email (leave blank to keep current)</label>
+                <input type="email" id="email" name="email" placeholder="sample@example.com">
             </div>
 
             <div class="form-group">
-                <label for="membership_status">Membership Status (leave black to keep current)</label>
-                <select id="membership_status" name="membership_status" required>
+                <label for="membership_status">Membership Status (leave blank to keep current)</label>
+                <select id="membership_status" name="membership_status">
                     <option value ="" disabled selected> -- Option -- </option>
                     <option value="Regular">Regular</option>
                     <option value="Silver">Silver</option>
                     <option value="Gold">Gold</option>
                     <option value="Platinum">Platinum</option>
                 </select>
+            </div>
             </div>
 
             <div class="form-actions">
