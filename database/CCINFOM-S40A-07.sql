@@ -85,7 +85,7 @@ INSERT INTO `CUSTOMER` VALUES 	(0001, 'Nathan', NULL, 'Martinez', '+632835558176
                                 (0007, 'Amanda', 'Marie', 'Go', '+1557793755', 'enigma.fun.77@gmail.com', '77777779', 'America', '1942-02-09', 'Regular'),
                                 (0008, 'Ram', 'De Jesus', 'Racimo', '+447195553901', 'RandomAcessMemorry_@yahoo.com', '123456789', 'British', '2007-08-19', 'Silver'),
                                 (0009, 'Bea', 'Meow', 'Quinn', '+46999999999', '1x_ni.nx@gmail.com', '09999990', 'Swedish', '1999-08-09', 'Gold'),
-                                (0010, 'James', 'Mitch', 'Ongkingco', '+9295858543', '0KingKO@outlook.com', 'P0079845B', 'Filipino', '2006-10-4', 'Regular');
+                                (0010, 'James', 'Mitch', 'Ongkingco', '++632830558143', '0KingKO@outlook.com', 'P0079845B', 'Filipino', '2006-10-4', 'Regular');
 /*!40000 ALTER TABLE `CUSTOMER` ENABLE KEYS */;
 UNLOCK TABLES;
 
