@@ -11,9 +11,11 @@
     <title>Flight Occupancy Report</title>
 </head>
 <body>
-    <header class="header">
-        <div class="left-navbar">
-            <h1><i class="fa-solid fa-plane"></i> Flight Booking</h1>
+    <header class = "header">
+        <div class = "left-navbar">
+            <a href="index.html">
+                <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+            </a>
         </div>
 
         <div class="right-navbar">

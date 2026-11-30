@@ -16,7 +16,9 @@
 <body>
     <header class = "header">
         <div class = "left-navbar">
-            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+            <a href="index.html">
+                <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+            </a>
         </div>
 
         <div class = "right-navbar">
@@ -34,23 +36,29 @@
 
     <%
         String var_year = request.getParameter("year");
+        String var_airline = request.getParameter("airline_code");
         List<ValueCustomerRow> rows = null;
         String comment = "";
         String report_title = "Value Customer Report";
 
         try{
-            if(var_year == null || var_year.trim().isEmpty()){
-                comment = "Please select a year";
+            if(var_year == null || var_year.trim().isEmpty() || var_airline == null || var_airline.isEmpty()){
+                comment = "Please select a year and an airline";
             }
             else{
                 int year = Integer.parseInt(var_year.trim());
+                String airline_code = var_airline.trim();
 
                 if(year < 2000 || year > 2100){
                     comment = "Please select a valid year";
                 }
                 else{
                     report_title = "Value Customer Report: " + year;
-                    rows = new ReportDAO().getValueCustomerReport(year);
+                    rows = new ReportDAO().getValueCustomerReport(year, airline_code);
+
+                    if(rows.size() > 0){
+                        report_title = "Value Customer Report: " + rows.get(0).getairline_name() + ", " + year;
+                    }
                 }
             }
         } catch (NullPointerException e){
@@ -78,74 +86,26 @@
         <%        
             }
             else{
-        %>
+         %>
                 <div class="table-wrap">
                     <table>
                         <tr>
                             <th>Rank</th>
                             <th>Customer</th>
                             <th>Total Booking</th>
-                        </tr> 
+                        </tr>
         <%
-                // Sort in descending
-                for(int i = 0; i < rows.size() - 1; i++)
-                {
-                    for(int j = 0; j < rows.size()-i-1; j++)
-                    {
-                        if(rows.get(j).gettotal_bookings() < rows.get(j+1).gettotal_bookings())
-                        {
-                            ValueCustomerRow temp = rows.get(j);
-                            rows.set(j, rows.get(j+1));
-                            rows.set(j+1, temp);
-                        }
-                    }
-                }
-
-                int lowest_bookings = rows.get(rows.size()-1).gettotal_bookings();
-                int highest_bookings = rows.get(0).gettotal_bookings();
-
-                int[] bookings = new int[highest_bookings];
-
-                int bookings_num = highest_bookings;
-                for(int i = 0; i < bookings.length; i++)
-                {
-                    bookings[i] = bookings_num;
-                    bookings_num--;
-                }
-
-                for(int i=0; i < bookings.length; i++)
-                    System.out.println(bookings[i]);
-
-
-                int[] ranks = new int[highest_bookings];
-
-                for(int i = 0; i < ranks.length; i++)
-                {
-                    ranks[i] = i+1;
-                }
-
-
                 for(int i = 0; i < rows.size(); i++){
                     ValueCustomerRow r = rows.get(i);
-
-                    int index = -1;
-
-                    for(int k = 0; k < bookings.length && index == -1; k++)
-                    {
-                        if(r.gettotal_bookings() == bookings[k])
-                            index = k;
-                    }
-
-                    r.setrank(ranks[index]);
-            %>
+        %>
                         <tr>
                             <td><%= r.getrank() %></td>
                             <td><%= r.getcustomer_name() %></td>
                             <td><%= r.gettotal_bookings() %></td>
                         </tr>
-            <%
-                    }
-            %>
+        <%
+                }
+        %>
                     </table>
                 </div>
         <%
@@ -154,7 +114,7 @@
 
         <div class="form-actions">
             <a href="reports.html" class="form-btn secondary">Back</a>
-            <a href="report_value_customer.jsp" class="form-btn">Change Year</a>
+            <a href="generate_customer_report.jsp" class="form-btn">Change Year</a>
         </div>
     </div>
 </body>

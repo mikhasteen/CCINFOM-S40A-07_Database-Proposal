@@ -13,9 +13,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <header class="header">
-        <div class="left-navbar">
-            <h1><i class="fa-solid fa-plane"></i> Flight Booking</h1>
+    <header class = "header">
+        <div class = "left-navbar">
+            <a href="index.html">
+                <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+            </a>
         </div>
 
         <div class="right-navbar">
@@ -33,13 +35,15 @@
 
     <%
         List<Integer> years = null;
+        List<String[]> airlines = null;
         String comment = "";
 
         try{
             years = new ReportDAO().getReportYears();
+            airlines = new ReportDAO().getReportAirlines();
         } catch(SQLException e){
             e.printStackTrace();
-            comment = "Could not load the years.";
+            comment = "Could not load the filters.";
         }
     %>
 
@@ -62,14 +66,32 @@
                             }
                         %>
                     </select>
-                    <%
+                </div>
+
+                <div class="form-group full">
+                    <label for="airline_code">Airline</label>
+                    <select id="airline_code" name="airline_code" required>
+                        <option value="" disabled selected> -- Select an airline --</option>
+                        <%
+                            if(airlines != null){
+                                for(int i = 0; i < airlines.size(); i++){
+                                    String[] airline = airlines.get(i);
+                        %>
+                                    <option value="<%= airline[0] %>"><%= airline[1] %> (<%= airline[0] %>)</option>
+                        <%
+                                }
+                            }
+                        %>
+                    </select>
+                </div>
+
+                <%
                         if(!comment.isEmpty()){
                     %>
                         <p class="empty-message"><%= comment %></p>
                     <%
                         }
                     %>
-                </div>
             </div>
 
             <div class="form-actions">

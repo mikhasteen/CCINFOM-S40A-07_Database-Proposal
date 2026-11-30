@@ -13,9 +13,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-     <header class = "header">
+    <header class = "header">
         <div class = "left-navbar">
-            <h2><i class="fa-solid fa-plane"></i>Flight Booking</h2>
+            <a href="index.html">
+                <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+            </a>
         </div>
 
         <div class = "right-navbar">

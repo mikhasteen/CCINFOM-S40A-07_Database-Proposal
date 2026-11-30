@@ -36,6 +36,21 @@ header{
     flex-shrink: 0;
 }
 
+.left-navbar a{
+    position: relative;
+    display: inline-block;
+    color: white;
+    padding-bottom: 4px;
+}
+
+.left-navbar h1, .left-navbar h2, .left-navbar a{
+    font-size: 2rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: white;
+    position: relative;
+}
+
 .left-navbar h1, .left-navbar h2{
     font-size: 2rem;
     font-weight: 500;
@@ -46,6 +61,21 @@ header{
     margin-right: 6px;
 }
 
+.left-navbar a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.left-navbar a:hover::after{
+    width: 100%;
+}
+
 .right-navbar{
     display: flex;
     gap: 2rem;
@@ -53,9 +83,38 @@ header{
 
 .right-navbar a{
     position: relative;
+    display: inline-block;
     color: white;
-    white-space: nowrap;
     padding-bottom: 4px;
+}
+
+.right-navbar h2 a{
+    font-size: 2rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: white;
+    position: relative;
+}
+
+.right-navbar h2{
+    font-size: 2rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.right-navbar a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.right-navbar a:hover::after{
+    width: 100%;
 }
 
 .right-navbar a i{
@@ -495,7 +554,7 @@ header{
 }
 
 .airline-title{
-    text-align: cetner;
+    text-align: center;
     color: #034b8c;
     font-size: 1.6rem;
     font-weight: 500;
