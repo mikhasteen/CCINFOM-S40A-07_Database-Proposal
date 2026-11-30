@@ -1,18 +1,12 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import = "com.dao.CustomerDAO" %>
-<%@ page import = "com.mode.Customer" %>
+<%@ page import = "com.model.Customer" %>
 <%@ page import = "com.util.FormatUtil"%>
 <%@ page import="java.sql.*" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Record Customer</title>
-</head>
-<body>
-    <jsp.useBean id="C" class="com.model.Customer" scope="session"/>
     <%
+        request.setCharacterEncoding("UTF-8");
+
         String var_first_name = request.getParameter("customer_first_name");
         String var_middle_name = request.getParameter("customer_middle_name");
         String var_last_name = request.getParameter("customer_last_name");
@@ -25,7 +19,7 @@
         String var_membership_status = request.getParameter("membership_status");
 
         int status = -1;
-        String comment = "";
+        String result = "";
 
         try{
             //required fields 
@@ -34,7 +28,7 @@
                 var_nationality == null || var_nationality.trim().isEmpty() ||
                 var_birthday == null || var_birthday.trim().isEmpty()){
 
-                    comment="Please fill out the required fields";
+                    result="missing";
             }
             else{
                 //clean phone, email, passport so they store in 1 format
@@ -53,21 +47,22 @@
                 Date birthday = Date.valueOf(var_birthday.trim());
 
                 if(phone == null){
-                    comment = "Invalid phone number";
+                    result = "phone";
                 }
                 else if(email == null){
-                    comment = "Invalid email format";
+                    result = "email";
                 }
                 else if(passport == null){
-                    comment = "Invalid passport number";
+                    result = "passport";
                 }
                 else if(!valid_membership){
-                    comment = "Invalid membership status";
+                    result = "memership";
                 }
                 else if (!birthday.toLocalDate().isBefore(java.time.LocalDate.now())){
-                    comment = "This birthday does not exist";
+                    result = "birthday";
                 }
                 else{
+                    Customer C = new Customer();
                     C.setfirst_name(var_first_name.trim());
                     if(var_middle_name == null || var_middle_name.trim().isEmpty()){
                         C.setmiddle_name(null);
@@ -86,45 +81,38 @@
 
                     status = new CustomerDAO().addCustomer(C);
                     if(status <= 0){
-                        comment = "could not save";
+                        result = "failed";
                     }
                 }
             }
         } catch(NullPointerException e){
-            comment = "Please fill in all required fields.";
+            result = "missing";
         } catch(IllegalArgumentException e){
-            comment = "Invalid birthday.";
+            result = "birthday";
         } catch(SQLIntegrityConstraintViolationException e){
             //email, phone number, and passport MUST all be UNIQUE 
-            comment = String.valueOf(e.getMessage());
-            if(comment.contains("passport_number")){
-                comment = "The passport number already exist";
+
+            String message = String.valueOf(e.getMessage());
+            if(message.contains("passport_number")){
+                result = "dup_passport";
             }
-            else if(comment.contains("email")){
-                comment = "This email already exist";
+            else if(message.contains("email")){
+                result = "dup_email";
             }
-            else if(comment.contains("phone_number")){
-                comment = "This phone number already exist";
+            else if(message.contains("phone_number")){
+                result = "dup_email";
             }
             else{
-                comment = "this record already exist";
+                result = "dup";
             }
         }catch(SQLException e){
             e.printStackTrace();
-            comment = "Could not save: " + e.getMessage();
+            result = "failed";
         }
 
         if(status > 0) {
-    %>
-            <h1>Recording Flight Successful</h1>
-            <p>Customer Id: <%=status%></p>
-    <%
+            response.sendRedirect("record_customer.html?result=success&id=" + status);
         } else {
-    %>
-            <h1>Recording Flight Unsuccessful</h1>
-            <p><%= comment %></p>
-    <%
+            response.sendRedirect("record_customer.html?result=" + result);
         }
     %>
-</body>
-</html>

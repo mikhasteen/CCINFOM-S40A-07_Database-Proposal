@@ -40,7 +40,7 @@
         } else if (flight.isEmpty())
         {
     %>
-            <p>No flights found></p>
+            <p>No flights found</p>
     <%
         } else
         {
@@ -76,7 +76,7 @@
             }
     }   
     %>
-    </table>
+        </table>
 
     <form action="view_flight.jsp">
         <button type="submit">Back</button><br>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Customer Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
+
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
+
+    <div class = "record-management">
+        <h2 class="page-title">Customer Management</h2>
+
+        <div class="action-grid" two-col>
+            <a href="generate_airline_report.html" class="action-card">
+                <i class="fa-solid fa-user-plus"></i>
+                <h3>Airline Reports</h3>
+                <p>Add a new customer record.</p>
+            </a>
+            <a href="update_customer.jsp" class="action-card">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h3>Update Customer</h3>
+                <p>Update either, email, phone, or membership status.</p>
+            </a>
+            <a href="delete_customer.jsp" class="action-card">
+                <i class="fa-solid fa-user-minus"></i>
+                <h3>Delete Customer</h3>
+                <p>Remove a customer record.</p>
+            </a>
+            <a href="view_customer.jsp" class="action-card">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>View Customer</h3>
+                <p>List of customers by filtering membership status.</p>
+            </a>
+        </div>
+
+        <div class="form-actions">
+            <form action="index.html" class="back-form">
+                <button type="submit" class="back-btn">Back to Main Menu</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

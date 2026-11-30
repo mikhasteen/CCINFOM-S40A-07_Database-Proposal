@@ -37,6 +37,9 @@
         double var_base_fare = Double.parseDouble(request.getParameter("base_fare"));
         F.base_fare = var_base_fare;
 
+        int var_capacity = Integer.parseInt(request.getParameter("capacity"));
+        F.capacity = var_capacity;
+
         if(arrivalDateTime.isBefore(departureDateTime))
         {
     %>

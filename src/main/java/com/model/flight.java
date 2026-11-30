@@ -16,7 +16,6 @@ public class Flight {
     public int capacity;
 
     final String DEFAULT_STATUS = "Scheduled";
-    final int DEFAULT_CAPACITY = 100;
 
     //Getters
     public String getflight_code()

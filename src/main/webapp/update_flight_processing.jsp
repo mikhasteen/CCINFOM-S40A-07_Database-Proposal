@@ -17,11 +17,15 @@
         String var_flight_code = request.getParameter("flight_code");
         F.flight_code = var_flight_code;
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
         String var_arrival = request.getParameter("arrival");
-        LocalDateTime arrivalDateTime = LocalDateTime.parse(var_arrival);
-        F.arrival = arrivalDateTime.format(formatter);
+        
+        if(var_arrival != null && !var_arrival.isBlank())
+        {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+            LocalDateTime arrivalDateTime = LocalDateTime.parse(var_arrival);
+            F.arrival = arrivalDateTime.format(formatter);
+        }
 
         String var_status = request.getParameter("status");
         F.status = var_status;

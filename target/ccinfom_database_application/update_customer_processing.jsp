@@ -3,42 +3,21 @@
 <%@ page import = "com.util.FormatUtil"%>
 <%@ page import = "com.model.Customer"%>
 <%@ page import="java.sql.*" %>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Update Customer</title>
-</head>
-<body>
-    <header class = "header">
-        <div class = "left-navbar">
-            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
-        </div>
-
-        <div class = "right-navbar">
-            <a href="customer.html">Customer</a>
-            <a href="reservation.html">Reservation</a>
-            <a href="flight.html">Flight</a>
-            <a href="airline.html">Airline</a>
-        </div>
-    </header>
     
     <%
+        request.setCharacterEncoding("UTF-8");
+
        String var_id = request.getParameter("customer_id");
        String var_country_code = request.getParameter("country_code");
        String var_phone_number = request.getParameter("phone_number");
        String var_email = request.getParameter("email");
        String var_membership_status = request.getParameter("membership_status");
 
-       boolean update = false;
-       String comment = "";
+       String result = "";
 
        try{
         if(var_id == null || var_id.trim().isEmpty()){
-            comment = "Please enter a customer ID";
+            result = "missing";
         }
         else{
             int customer_id = Integer.parseInt(var_id.trim());
@@ -47,7 +26,7 @@
             Customer c = dao.getCustomerById(customer_id);
 
             if(c == null){
-                comment = "Cusstomer not found";
+                result = "notfound";
             }
             else{
                 boolean change = false;
@@ -56,7 +35,7 @@
                 if(var_phone_number != null && !var_phone_number.trim().isEmpty()){
                     String phone = FormatUtil.phoneformat(var_country_code, var_phone_number);
                     if(phone == null){
-                        comment = "Invalid phone number";
+                        result = "Invalid phone number";
                     }
                     else{
                         c.setphone_number(phone);
@@ -65,10 +44,10 @@
                 }
 
                 //email
-                if(comment.isEmpty() && var_email != null && !var_email.trim().isEmpty()){
+                if(result.isEmpty() && var_email != null && !var_email.trim().isEmpty()){
                     String email = FormatUtil.emailformat(var_email);
                     if(email == null){
-                        comment = "Invalid email format";
+                        result = "email
                     }
                     else{
                         c.setemail(email);
@@ -77,43 +56,51 @@
                 }
 
                 //membership 
-                if(comment.isEmpty() && var_membership_status !=null && !var_membership_status.trim().isEmpty()){
+                if(result.isEmpty() && var_membership_status !=null && !var_membership_status.trim().isEmpty()){
+                    boolean valid_membership = false;
                     if( var_membership_status.equals("Regular")
                         || var_membership_status.equals("Silver")
                         || var_membership_status.equals("Gold")
                         || var_membership_status.equals("Platinum")){
+                        valid_membership = true;
+                    }
+                    
+                    if(valid_membership){
                         c.setmembership_status(var_membership_status);
                         change = true;
-                }
-                else{
-                    comment = "Invalid membership status";
-                }
+                    }
+                    else{
+                        result = "membership";
+                    }
             }
 
                 //save if nothing was invalid
-                if(comment.isEmpty()){
+                if(result.isEmpty()){
                     if(!change){
-                        comment = "Nothing to update";
+                        result = "nochange";
                     }
                     else{
-                        update = dao.updateCustomer(c);
+                        boolean update = dao.updateCustomer(c);
                         if(!update){
-                            comment = "could not save";
+                            result = "success";
+                        }
+                        else{
+                            result = "failed"
                         }
                     }
                 }
             }
         }
     } catch(NumberFormatException e){
-        comment = "Invalid customer ID";
+        result = "Invalid customer ID";
     } catch (SQLIntegrityConstraintViolationException e){
         //email and phone number has to be UNIQUE
-        comment = String.valueOf(e.getMessage());
+        String comment = String.valueOf(e.getMessage());
         if(comment.contains("email")){
-            comment = "This email already exist";
+            result = "dup_email";
         }
         else if(comment.contains("phone_number")){
-            comment = "This phone number already exist";
+            result = "This phone number already exist";
         }
         else{
             comment = "This record alreaday exist";
@@ -143,5 +130,3 @@
             %>
         </div>
     </div>
-</body>
-</html>

@@ -12,6 +12,7 @@
 <body>
     <form action="view_flight_processing.jsp" method="GET">
     Status:     <select id="status" name="status" required>
+                    <option value ="" disabled selected> -- Please Select an Option -- </option>
                     <option value="Scheduled">Scheduled</option>
                     <option value="Delayed">Delayed</option>
                     <option value="Cancelled">Cancelled</option>

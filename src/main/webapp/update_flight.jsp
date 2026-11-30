@@ -29,8 +29,8 @@
         }
     %>
     </select><br>
-        Arrival:        <input type="datetime-local" step="1" id="arrival" name="arrival" required><br>
-        Status:         <select id="status" name="status" required>
+        Arrival:        <input type="datetime-local" step="1" id="arrival" name="arrival"><br>
+        Status:         <select id="status" name="status">
                             <option value ="" disabled selected> -- Please Select an Option -- </option>
                             <option value="Scheduled">Scheduled</option>
                             <option value="Delayed">Delayed</option>

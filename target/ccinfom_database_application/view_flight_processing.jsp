@@ -76,7 +76,7 @@
             }
     }   
     %>
-    </table>
+        </table>
 
     <form action="view_flight.jsp">
         <button type="submit">Back</button><br>
