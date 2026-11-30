@@ -1,89 +1,109 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import = "com.model.Flight" %>
-<%@ page import = "com.dao.FlightDAO" %>
+<%@ page import = "com.model.BookedFlightRow" %>
+<%@ page import = "com.dao.AirlineReportDAO" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.time.*" %>
 <%@ page import="java.time.format.*" %>
 <%@ page import="java.sql.*" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>View Flights</title>
+    <title>Airline Report</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <%
-        String var_departure = request.getParameter("month_year");
-        YearMonth departureMonth = YearMonth.parse(var_departure);
-        var_departure = departureMonth.toString();
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
 
-        List<Flight> flight = null;
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Report</a>
+        </div>
+    </header>
+
+    <div class = "background">
+        <img src="images/plane_background.png" alt="Plane Flying">
+    </div>
+
+    <%
+        String var_month_year = request.getParameter("month_year");
+        List<BookedFlightRow> rows = null;
+
         String comment = "";
+        String report_title = "Airline Report";
 
-        try
-        {
-            FlightDAO DAO = new FlightDAO();
-            flight = DAO.getSuccessfulFlightByMonth(var_departure);
-
-        } catch(SQLException e)
-        {
-            e.printStackTrace();
-            comment = "could not load flight: " + e.getMessage();
-        }
-
-        if(!comment.isEmpty())
-        {
-    %>
-            <p><%= comment %></p>
-    <%
-        } else if (flight.isEmpty())
-        {
-    %>
-            <p>No flights found</p>
-    <%
-        } else
-        {
-    %>
-        <table>
-        <tr>
-            <th>Flight Code</th>
-            <th>Airline Code</th>
-            <th>Origin</th>
-            <th>Destination</th>
-            <th>Departure</th>
-            <th>Arrival</th>
-            <th>Base Fare</th>
-            <th>Status</th>
-            <th>Capacity</th>
-        </tr>
-    <%
-            for(int i = 0; i < flight.size(); i++){
-                Flight f = flight.get(i);
-    %>
-                <tr>
-                    <td><%= f.getflight_code() %></td>
-                    <td><%= f.getairline_code() %></td>
-                    <td><%= f.getorigin() %></td>
-                    <td><%= f.getdestination() %></td>
-                    <td><%= f.getdeparture() %></td>
-                    <td><%= f.getarrival() %></td>
-                    <td><%= f.getbase_fare() %></td>
-                    <td><%= f.getstatus() %></td>
-                    <td><%= f.getcapacity() %></td>
-                </tr>
-    <%
+        try{
+            if(var_month_year == null || var_month_year.isBlank()){
+                comment = "Please select a month";
             }
-    %>
-        </table>
-
-            <h3>Total Successful Flights: <%= flight.size() %></h3>
-    <%
+            else{
+                report_title = "Airline Report: " + var_month_year;
+                rows = new AirlineReportDAO().getAirlineReport(var_month_year);
+            }
+        } catch (NullPointerException e){
+            comment = "Please select a month.";
+        } catch(NumberFormatException e){
+            comment = "Please select a month.";
+        } catch(SQLException e){
+            e.printStackTrace();
+            comment = "Could not generate the report.";
         }
     %>
 
-    <form action="flight.html">
-        <button type="submit">Back to Flight Management</button><br>
-    </form>
+    <div class="customer-management">
+        <h2 class="page-title"><%= report_title %></h2>
+
+        <%
+            if(!comment.isEmpty()){
+        %>
+                <p class="empty-message"><%= comment %></p>
+        <%
+            }
+            else if(rows.size() == 0){
+        %>
+                <p class="empty-message">No booking found for that year.</p>
+        <%        
+            }
+            else{
+        %>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Airline Code</th>
+                            <th>Airline Name</th>
+                            <th>Total Booked Flights</th>
+                        </tr> 
+        <%
+                for(int i = 0; i < rows.size(); i++){
+                    BookedFlightRow r = rows.get(i);
+            %>
+                        <tr>
+                            <td><%= r.getairline_code() %></td>
+                            <td><%= r.getairline_name() %></td>
+                            <td><%= r.gettotal_booked_flights() %></td>
+                        </tr>
+            <%
+                    }
+            %>
+                    </table>
+                </div>
+        <%
+            }
+        %>
+
+        <div class="form-actions">
+            <a href="reports.html" class="form-btn secondary">Back</a>
+            <a href="generate_airline_report.jsp" class="form-btn">Change Month</a>
+        </div>
+    </div>
 </body>
 </html>
