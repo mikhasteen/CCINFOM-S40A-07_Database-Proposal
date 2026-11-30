@@ -4,12 +4,12 @@
 <%@ page import = "java.util.List"%>
 <%@ page import="java.sql.*" %>
 
-<%
+<%!
     public String esc(String s){
         if(s == null){
-            return = "";
+            return "";
         }
-        return s.repalce("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }
 %>
 
@@ -45,6 +45,7 @@
         String var_status = request.getParameter("membership_status");
         List<Customer> customers = null;
             String comment = "";
+            String filter_label = "All Customers";
 
             try{
                 CustomerDAO dao = new CustomerDAO();
@@ -54,25 +55,27 @@
                     || ("Gold").equals(var_status)
                     || ("Platinum").equals(var_status)){
                         customers = dao.getCustomerByMembershipStatus(var_status);
+                        filter_label = var_status + " Customers";
                     }
                 else{
                     customers = dao.getAllCustomers();
                 }
             } catch(SQLException e){
                 e.printStackTrace();
-                comment = "Could not load the customers"
+                comment = "Could not load the customers";
             }
     %>
 
     <div class="view-management">
-        <h2 class="page-title">Customers</h2>
+        <h2 class="page-title"><%= esc(filter_label) %></h2>
 
         <%
             if(!comment.isEmpty()){
         %>
-                <p class="empty-message"><%= comment %></p>        
+                <p class="empty-message"><%= comment %></p>      
+        <%  
             }
-            else if(customer.size() == 0){
+            else if(customers.size() == 0){
         %>
                 <p class="empty-message">No customer found.</p>
         <%        
@@ -82,7 +85,7 @@
                 <div class="table-wrap">
                     <table>
                         <tr>
-                            <th>Customer Id</th>
+                            <th>Id</th>
                             <th>Name</th>
                             <th>Phone Number</th>
                             <th>Email</th>
@@ -94,7 +97,7 @@
                         </tr> 
             <%
                     for(int i = 0; i < customers.size(); i++){
-                        Customer c = customer.get(i);
+                        Customer c = customers.get(i);
 
                         String middle = "";
                         if(c.getmiddle_name() != null && !c.getmiddle_name().isEmpty()){
@@ -112,9 +115,9 @@
                                 <td><%= c.getcustomer_id() %></td>
                                 <td><%= esc(c.getfirst_name()) %> <%= middle %><%= c.getlast_name() %></td>
                                 <td><%= esc(c.getphone_number()) %></td>
-                                <td><%= esc.(c.getemail()) %></td>
-                                <td><%= esc.(c.getpassport_number()) %></td>
-                                <td><%= esc.(c.getnationality()) %></td>
+                                <td><%= esc(c.getemail()) %></td>
+                                <td><%= esc(c.getpassport_number()) %></td>
+                                <td><%= esc(c.getnationality()) %></td>
                                 <td><%= birthday %></td>
                                 <td><%= age %></td>
                                 <td><%= esc(c.getmembership_status()) %></td>
@@ -130,7 +133,7 @@
 
         <div class="form-actions">
             <a href="customer.html" class="form-btn secondary">Back</a>
-            <button type="view_customer.jsp" class="form-btn">Change Filter</button>
+            <a href="view_customer.jsp" class="form-btn">Change Filter</a>
         </div>
     </div>
 </body>
