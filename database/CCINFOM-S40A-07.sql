@@ -77,7 +77,7 @@ CREATE TABLE `CUSTOMER` (
 LOCK TABLES `CUSTOMER` WRITE;
 /*!40000 ALTER TABLE `CUSTOMER` DISABLE KEYS */;
 INSERT INTO `CUSTOMER` VALUES 	(0001, 'Nathan', NULL, 'Martinez', '+632835558176', 'mart_tan01@gmail.com', 'P0123456A', 'Filipino', '2001-1-21', 'Platinum'),
-								                (0002, 'Mango', NULL, 'Steen', '+639075777313', 'angel.musix@gmail.com', '07777779', 'America', '2024-04-29', 'Gold'),
+								(0002, 'Mango', NULL, 'Steen', '+639075777313', 'angel.musix@gmail.com', '07777779', 'America', '2024-04-29', 'Gold'),
                                 (0003, 'Dee', NULL, 'Shiloh', '+911123456789', 'shyDee@outlook.com', 'Q1234567', 'Indian', '2009-12-09', 'Regular'),
                                 (0004, 'Nathan', 'Rodney', 'Tan', '+8610022339977', 'tanRod_tan@yahoo.com', 'EB1234567', 'Chinese', '1977-06-09', 'Platinum'),
                                 (0005, 'Christine', 'Mendoza', 'Mayo', '+33956743810', 'mayoMESS@gmail.com', '90RF32518', 'French', '2004-06-11', 'Silver'),
@@ -85,7 +85,7 @@ INSERT INTO `CUSTOMER` VALUES 	(0001, 'Nathan', NULL, 'Martinez', '+632835558176
                                 (0007, 'Amanda', 'Marie', 'Go', '+1557793755', 'enigma.fun.77@gmail.com', '77777779', 'America', '1942-02-09', 'Regular'),
                                 (0008, 'Ram', 'De Jesus', 'Racimo', '+447195553901', 'RandomAcessMemorry_@yahoo.com', '123456789', 'British', '2007-08-19', 'Silver'),
                                 (0009, 'Bea', 'Meow', 'Quinn', '+46999999999', '1x_ni.nx@gmail.com', '09999990', 'Swedish', '1999-08-09', 'Gold'),
-                                (0010, 'James', 'Mitch', 'Ongkingco', '++632830558143', '0KingKO@outlook.com', 'P0079845B', 'Filipino', '2006-10-4', 'Regular');
+                                (0010, 'James', 'Mitch', 'Ongkingco', '+9295858543', '0KingKO@outlook.com', 'P0079845B', 'Filipino', '2006-10-4', 'Regular');
 /*!40000 ALTER TABLE `CUSTOMER` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -124,15 +124,16 @@ CREATE TABLE FLIGHT (
 LOCK TABLES FLIGHT WRITE;
 /*!40000 ALTER TABLE FLIGHT DISABLE KEYS */;
 INSERT INTO FLIGHT VALUES ('PR-8709', 'PR', 'MNL', 'DGT', '2026-12-10 8:30:00', '2026-12-10 10:00:00', 2100, 'Scheduled', DEFAULT),
-                          ('5J-7150', '5J', 'BCD', 'PPS', '2026-11-12 9:30:00', '2026-11-12 12:30:00', 3800, 'Completed', DEFAULT),
+                          ('5J-7150', '5J', 'BCD', 'PPS', '2026-12-12 9:30:00', '2026-12-12 12:30:00', 3800, 'Completed', DEFAULT),
                           ('Z2-2305', 'Z2', 'DVO', 'ZAM', '2026-12-14 10:30:00', '2026-12-14 11:40:00', 2600, 'Delayed', DEFAULT),
                           ('PR-9817', 'PR', 'MNL', 'CEB', '2026-12-15 11:45:00', '2026-12-15 12:05:00', 1900, 'Delayed', DEFAULT),
-                          ('5J-1734', '5J', 'DRP', 'DVO', '2026-11-17 12:15:00', '2026-11-17 15:50:00', 4000, 'Completed', DEFAULT),
+                          ('5J-1734', '5J', 'DRP', 'DVO', '2026-12-17 12:15:00', '2026-12-17 15:50:00', 4000, 'Completed', DEFAULT),
                           ('Z2-2271', 'Z2', 'DGT', 'CGY', '2026-12-20 13:30:00', '2026-12-20 16:20:00', 3800, 'Scheduled', DEFAULT),
                           ('Z2-5185', 'Z2', 'MNL', 'ILO', '2026-12-20 14:45:00', '2026-12-20 15:00:00', 2000, 'Cancelled', DEFAULT),
                           ('PR-3145', 'PR', 'MNL', 'DRP', '2026-12-27 15:00:00', '2026-12-27 16:10:00', 1800, 'Scheduled', DEFAULT),
                           ('5J-5072', '5J', 'ILO', 'TAC', '2027-01-11 16:30:00', '2027-01-11 17:55:00', 2500, 'Delayed', DEFAULT),
-                          ('Z2-0208', 'Z2', 'MNL', 'BCD', '2026-01-13 17:15:00', '2026-01-13 18:30:00', 2400, 'Completed', DEFAULT);
+                          ('Z2-0208', 'Z2', 'MNL', 'BCD', '2027-01-13 17:15:00', '2027-01-13 18:30:00', 2400, 'Completed', DEFAULT),
+                          ('PR-9818', 'PR', 'MNL', 'CEB', '2026-12-22 11:45:00', '2026-12-22 12:05:00', 1900, 'Scheduled', 10);
 /*!40000 ALTER TABLE FLIGHT ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -208,4 +209,11 @@ VALUES
   -- Z2-0208 (base 2400)
   (7,  'Z2-0208', '2026-12-10 09:00:00', '17A', 'Economy',  2400.00, 'Paid',     'Confirmed'),
   (8,  'Z2-0208', '2027-01-05 14:20:00', '1A',  'First',    4800.00, 'Paid',     'Confirmed'),
-  (10, 'Z2-0208', '2027-01-08 20:00:00', '17B', 'Economy',  2400.00, 'Refunded', 'Cancelled');
+  (10, 'Z2-0208', '2027-01-08 20:00:00', '17B', 'Economy',  2400.00, 'Refunded', 'Cancelled'),
+  
+   -- PR-9818 (base 1900, capacity 10) - same route to use for the occupancy report
+  (3, 'PR-9818', '2026-11-10 10:00:00', '1A', 'Economy',  1900.00, 'Paid',     'Confirmed'),  
+  (4, 'PR-9818', '2026-11-12 11:30:00', '1B', 'Business', 2850.00, 'Paid',     'Confirmed'),
+  (5, 'PR-9818', '2026-11-15 09:45:00', '1C', 'Economy',  1900.00, 'Pending',  'Confirmed'), 
+  (6, 'PR-9818', '2026-11-20 16:20:00', '1D', 'First',    3800.00, 'Paid',     'Confirmed'), 
+  (8, 'PR-9818', '2026-11-22 13:00:00', '2A', 'Economy',  1900.00, 'Refunded', 'Cancelled');
