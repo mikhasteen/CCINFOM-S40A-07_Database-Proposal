@@ -72,6 +72,7 @@
                         <option value = "+86">China (+86)</option>
                         <option value = "+44">United Kingdom (+44)</option>
                         <option value = "+46">Sweden (+46)</option>
+                        <option value = "+33">France (+33)</option>
                     </select>
                     <input  type="tel" id="phone_number" name="phone_number" minlength="7" maxlength="12"
                                     pattern="[0-9]{7,12}" placeholder="9171234567">
