@@ -1,69 +1,87 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import = "com.model.Flight" %>
 <%@ page import = "com.dao.FlightDAO" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.time.*" %>
 <%@ page import="java.time.format.*" %>
+<%@ page import="java.sql.*" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Record Flight</title>
-</head>
-<body>
-    <jsp:useBean id="F" class="com.model.Flight" scope="session" />
-    <%
-        String var_flight_code = request.getParameter("flight_code").trim();
-        F.flight_code = var_flight_code;
+<%
+    request.setCharacterEncoding("UTF-8");
 
-        F.airline_code = var_flight_code.substring(0, 2);
+    String var_flight_code = request.getParameter("flight_code");
+    String var_airline_code = var_flight_code.substring(0, 2);
+    String var_origin = request.getParameter("origin");
+    String var_destination = request.getParameter("destination");
+    String var_departure = request.getParameter("departure");
+    String var_arrival = request.getParameter("arrival");
+    String str_base_fare = request.getParameter("base_fare");
+    String str_capacity = request.getParameter("capacity");
 
-        String var_origin = request.getParameter("origin").trim();
-        F.origin = var_origin;
+    int status = -1;
+    String result = "";
 
-        String var_destination = request.getParameter("destination").trim();
-        F.destination = var_destination;
+    try{
+        //required fields
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        if( var_flight_code == null || var_flight_code.isBlank() ||
+            var_origin == null || var_origin.isBlank() ||
+            var_destination == null || var_destination.isBlank() ||
+            var_departure == null || var_departure.isBlank() ||
+            var_arrival == null || var_arrival.isBlank() ||
+            str_base_fare == null || str_base_fare.isBlank() ||
+            str_capacity == null || str_capacity.isBlank() ){
 
-        String var_departure = request.getParameter("departure");
-        LocalDateTime departureDateTime = LocalDateTime.parse(var_departure);
-        F.departure = departureDateTime.format(formatter);
+                result="missing";
+        }
+        else{
+            if(var_flight_code == null){
+                result = "flight_code";
+            }
+            else if(var_origin == null){
+                result = "origin";
+            }
+            else if(var_destination == null){
+                result = "detination";
+            }
+            else if(var_arrival == null){
+                result = "arrival";
+            }
+            else{
+                
+                double var_base_fare = Double.parseDouble(str_base_fare.trim());
+                int var_capacity = Integer.parseInt(str_capacity.trim());
 
-        String var_arrival = request.getParameter("arrival");
-        LocalDateTime arrivalDateTime = LocalDateTime.parse(var_arrival);
-        F.arrival = arrivalDateTime.format(formatter);
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                var_departure = LocalDateTime.parse(var_departure).format(formatter);
+                var_arrival = LocalDateTime.parse(var_arrival).format(formatter);
 
-        double var_base_fare = Double.parseDouble(request.getParameter("base_fare"));
-        F.base_fare = var_base_fare;
+                Flight f = new Flight();
+                f.setflight_code(var_flight_code.trim());
+                f.setairline_code(var_airline_code);
+                f.setorigin(var_origin.trim());
+                f.setdestination(var_destination.trim());
+                f.setdeparture(var_departure);
+                f.setarrival(var_arrival);
+                f.setbase_fare(var_base_fare);
+                f.setcapacity(var_capacity);
 
-        if(arrivalDateTime.isBefore(departureDateTime))
-        {
-    %>
-            <h1>Recording Flight Unsuccessful</h1>
-            <h2>Invalid Arrival</h2>
-    <%
-        } else
-        {
-            FlightDAO DAO = new FlightDAO();
-            int status = DAO.record_flight(F);
-
-            if(status == 1)
-            {
-    %>
-                <h1>Recording Flight Successful</h1>
-    <%
-            } else
-            {
-    %>
-                <h1>Recording Flight Unsuccessful</h1>
-    <%
+                status = new FlightDAO().record_flight(f);
+                if(status <= 0){
+                    result = "failed";
+                }
             }
         }
-    %>
+    } catch(NullPointerException e){
+        result = "missing";
+    } catch(SQLException e){
+        e.printStackTrace();
+        result = "failed";
+    }
 
-    <form action="flight.html">
-        <button type="submit">Back to Flight Management</button><br>
-    </form>
-</body>
-</html>
+    if(status > 0) {
+        response.sendRedirect("record_flight.html?result=success&id=" + status);
+    } else {
+        response.sendRedirect("record_flight.html?result=" + result);
+    }
+%>

@@ -2,47 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <title>Record Reservation</title>
 </head>
 <body>
-  <h1>Record Reservation</h1>
+  <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
 
-  <form action="record_reservation_processing.jsp" method="post">
-    <p>
-      <label for="customer_id">Customer ID:</label><br>
-      <input type="number" id="customer_id" name="customer_id" min="1" required>
-    </p>
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
 
-    <p>
-      <label for="flight_code">Flight Code:</label><br>
-      <input type="text" id="flight_code" name="flight_code" maxlength="10" required>
-    </p>
+    <div class = "background">
+        <img src="images/plane_background.png" alt="Plane Flying">
+    </div>
 
-    <p>
-      <label for="seat_code">Seat Code:</label><br>
-      <input type="text" id="seat_code" name="seat_code" maxlength="3" required>
-    </p>
+    <div class="record-management">
+      <h2 class="page-title">Record Reservation</h2>
 
-    <p>
-      <label for="travel_class">Travel Class:</label><br>
-      <select id="travel_class" name="travel_class" required>
-        <option value="Economy" selected>Economy</option>
-        <option value="Business">Business</option>
-        <option value="First">First Class</option>
-      </select>
-    </p>
+      <form action="record_reservation_processing.jsp" method="post" class="form-card">
+        <div class="form-grid">
+        <div class="form-group">
+            <label for="customer_id">Customer ID:</label>
+            <input type="number" id="customer_id" name="customer_id" min="1" required>
+        </div>
 
-    <p>
-      <label for="payment_status">Payment Status:</label><br>
-      <select id="payment_status" name="payment_status" required>
-        <option value="Pending" selected>Pending</option>
-        <option value="Paid">Paid</option>
-      </select>
-    </p>
+        <div class="form-group">
+            <label for="flight_code">Flight Code:</label>
+            <input type="text" id="flight_code" name="flight_code" maxlength="10" required>
+        </div>
 
-    <button type="submit">Save Reservation</button>
-  </form>
+        <div class="form-group">
+            <label for="seat_code">Seat Code:</label>
+            <input type="text" id="seat_code" name="seat_code" maxlength="3" required>
+        </div>
 
-  <p><a href="reservation.html">Back to Reservation Menu</a></p>
+        <div class="form-group">
+          <label for="travel_class">Travel Class:</label>
+          <select id="travel_class" name="travel_class" required>
+            <option value="" disabled selected> -- Select Class -- </option>
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First">First Class</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="payment_status">Payment Status:</label>
+          <select id="payment_status" name="payment_status" required>
+            <option value="" disabled selected> -- Payment Status -- </option>
+            <option value="Pending">Pending</option>
+            <option value="Paid">Paid</option>
+          </select>
+        </div>
+        </div>
+        <div class="form-actions">
+          <a href="reservation.html" class="form-btn secondary">Back</a>
+          <button type="submit" class="form-btn">Record Reservation</button>
+      </div>
+      </form>
+  </div>
+
+<div id="toast" class="toast"></div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result");
+
+    const message ={
+        success: "Customer recorded successfully",
+        missing: "Plese fill in all required fields",
+        phone: "Invalid phone number",
+        email: "Invalid email format",
+        passport: "Invalid passport number",
+        membership: "Invalid membership status",
+        birthday: "Invalid birthday",
+        dup_email: "This email already exist",
+        dup_phone: "This phone number already exist",
+        dup_passport: "This passport number already exist",
+        dup: "This record already exists",
+        failed: "Could not save the customer"
+    };
+
+    if(result){
+        const toast = document.getElementById("toast");
+        let text = message[result];
+        if(!text){
+            text = "Something went wrong";
+        }
+
+        if(result == "success"){
+            const id = params.get("id");
+            if(id && /^[0-9]+$/.test(id)){
+                text = text + " (ID " + id + ")";
+            }
+            toast.classList.add("success");
+        }
+        else{
+            toast.classList.add("error");
+        }
+
+        toast.textContent = text;
+        toast.classList.add("show");
+
+        setTimeout(function(){
+            toast.classList.remove("show");
+        }, 4000);
+
+        history.replaceState(null, " ", "record_customer.html");
+    }
+</script>
 </body>
 </html>

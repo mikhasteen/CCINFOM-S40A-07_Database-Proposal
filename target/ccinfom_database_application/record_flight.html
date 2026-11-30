@@ -4,20 +4,119 @@
     <title>Record Flight</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <form action="record_flight_processing.jsp" method="POST">
-        Flight Code:    <input type="text" id="flight_code" name="flight_code" placeholder="AB-1234" required><br>
-        Origin:         <input type="text" maxlength="3" id="origin" name="origin" placeholder="MNL" required><br>
-        Destination:    <input type="text" maxlength="3" id="destination" name="destination" placeholder="CEB" required><br>
-        Departure:      <input type="datetime-local" step="1" id="departure" name="departure" required><br>
-        Arrival:        <input type="datetime-local" step="1" id="arrival" name="arrival" required><br>
-        Base Fare:      <input type="number" step="0.01" id="base_fare" name="base_fare" placeholder="PHP" required><br>
-        <input type="submit" value="Record Flight">
-    </form>
-    
-    <form action="flight.html">
-        <button type="submit">Back to Flight Management</button><br>
-    </form>
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
+
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
+
+    <div class = "background">
+        <img src="images/plane_background.png" alt="Plane Flying">
+    </div>
+
+    <div class="record-management">
+        <h2 class="page-title">Record Flight</h2>
+
+        <form action="record_flight_processing.jsp" method="post" class="form-card">
+            <div class="form-grid">
+            <div class="form-group full">
+                <label for="flight_code">FlightCode</label>
+                <input type="text" id="flight_code" name="flight_code" pattern="[A-Z]{2}-[0-9]{4}" maxlength="7" placeholder="AB-1234" required>
+            </div>
+
+            <div class="form-group">
+                <label for="origin">Origin</label>
+                <input type="text" pattern="[A-Z]{3}" maxlength="3" id="origin" name="origin" placeholder="MNL" required>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <input type="text" pattern="[A-Z]{3}" maxlength="3" id="destination" name="destination" placeholder="CEB" required>
+            </div>
+
+            <div class="form-group">
+                <label for="departure">Departure</label>
+                <input type="datetime-local" step="1" id="departure" name="departure" required>
+            </div>
+
+            <div class="form-group">
+                <label for="arrival">Arrival</label>
+                <input type="datetime-local" step="1" id="arrival" name="arrival" required>
+            </div>
+
+            <div class="form-group">
+                <label for="base_fare">Base Fare</label>
+                <input type="number" step="0.01" id="base_fare" name="base_fare" placeholder="PHP" required>
+            </div>
+
+            <div class="form-group">
+                <label for="capacity">Capacity</label>
+                <input type="number" id="capacity" name="capacity" placeholder="Number of Seats" required>
+            </div>
+            </div>
+
+        <div class="form-actions">
+            <a href="flight.html" class="form-btn secondary">Back</a>
+            <button type="submit" class="form-btn">Record Flight</button>
+        </div>
+        </form>
+    </div>
+
+<div id="toast" class="toast"></div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result");
+
+    const message ={
+        success: "Flight recorded successfully",
+        missing: "Plese fill in all required fields",
+        flight_code: "Invalid flight code",
+        origin: "Invalid origin",
+        detination: "Invalid destination",
+        arrival: "Invalid arrival",
+        failed: "Could not save the flight"
+    };
+
+    if(result){
+        const toast = document.getElementById("toast");
+        let text = message[result];
+        if(!text){
+            text = "Something went wrong";
+        }
+
+        if(result == "success"){
+            const id = params.get("id");
+            if(id && /^[0-9]+$/.test(id)){
+                text = text;
+            }
+            toast.classList.add("success");
+        }
+        else{
+            toast.classList.add("error");
+        }
+
+        toast.textContent = text;
+        toast.classList.add("show");
+
+        setTimeout(function(){
+            toast.classList.remove("show");
+        }, 4000);
+
+        history.replaceState(null, " ", "record_flight.html");
+    }
+</script>
+
 </body>
 </html>

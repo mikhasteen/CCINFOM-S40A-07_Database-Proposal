@@ -77,7 +77,7 @@ CREATE TABLE `CUSTOMER` (
 LOCK TABLES `CUSTOMER` WRITE;
 /*!40000 ALTER TABLE `CUSTOMER` DISABLE KEYS */;
 INSERT INTO `CUSTOMER` VALUES 	(0001, 'Nathan', NULL, 'Martinez', '+632835558176', 'mart_tan01@gmail.com', 'P0123456A', 'Filipino', '2001-1-21', 'Platinum'),
-								(0002, 'Mango', NULL, 'Steen', '+639075777313', 'angel.musix@gmail.com', '07777779', 'America', '2024-04-29', 'Gold'),
+								                (0002, 'Mango', NULL, 'Steen', '+639075777313', 'angel.musix@gmail.com', '07777779', 'America', '2024-04-29', 'Gold'),
                                 (0003, 'Dee', NULL, 'Shiloh', '+911123456789', 'shyDee@outlook.com', 'Q1234567', 'Indian', '2009-12-09', 'Regular'),
                                 (0004, 'Nathan', 'Rodney', 'Tan', '+8610022339977', 'tanRod_tan@yahoo.com', 'EB1234567', 'Chinese', '1977-06-09', 'Platinum'),
                                 (0005, 'Christine', 'Mendoza', 'Mayo', '+33956743810', 'mayoMESS@gmail.com', '90RF32518', 'French', '2004-06-11', 'Silver'),

@@ -47,11 +47,7 @@
                 if(result.isEmpty() && var_email != null && !var_email.trim().isEmpty()){
                     String email = FormatUtil.emailformat(var_email);
                     if(email == null){
-<<<<<<< Updated upstream
-                        result = "email
-=======
                         result = "email";
->>>>>>> Stashed changes
                     }
                     else{
                         c.setemail(email);
@@ -85,30 +81,18 @@
                     }
                     else{
                         boolean update = dao.updateCustomer(c);
-<<<<<<< Updated upstream
-                        if(!update){
-                            result = "success";
-                        }
-                        else{
-                            result = "failed"
-=======
                         if(update){
                             result = "success";
                         }
                         else{
                             result = "failed";
->>>>>>> Stashed changes
                         }
                     }
                 }
             }
         }
     } catch(NumberFormatException e){
-<<<<<<< Updated upstream
-        result = "Invalid customer ID";
-=======
         result = "invalid";
->>>>>>> Stashed changes
     } catch (SQLIntegrityConstraintViolationException e){
         //email and phone number has to be UNIQUE
         String comment = String.valueOf(e.getMessage());
@@ -116,11 +100,7 @@
             result = "dup_email";
         }
         else if(comment.contains("phone_number")){
-<<<<<<< Updated upstream
-            result = "This phone number already exist";
-=======
             result = "dup_phone";
->>>>>>> Stashed changes
         }
         else{
             result = "dup";
@@ -130,17 +110,5 @@
         result = "failed";
     }
 
-<<<<<<< Updated upstream
-                <div class="result-action">
-                    <a href="customer.html" class="form-btn secondary">Back</a>
-                    <a href="update_customer.jsp" class="form-btn">Try Again</a>
-                </div>
-            <% 
-                } 
-            %>
-        </div>
-    </div>
-=======
     response.sendRedirect("update_customer.jsp?result=" + result);
 %>
->>>>>>> Stashed changes

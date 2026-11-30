@@ -1,14 +1,10 @@
 package com.dao;
 
 import com.model.ValueCustomerRow;
-import com.model.Flight;
-import com.model.Airline;
-import com.model.Reservation;
 import com.util.DBConnection;
 
 import java.sql.*;
 import java.util.*;
-import java.time.*;
 
 public class ReportDAO{
 
@@ -17,12 +13,12 @@ public class ReportDAO{
                      + "CONCAT(c.first_name, '' c.middle_name, '' c.last_name) AS full_name c.membership_status, COUNT(*) AS total_booking,"
                      + "SUM(r.cost) AS total_spent"
                      + "FROM reservation r"
-                     + "JOIN flight f ON r.flight = f.flight_code"
-                     + "JOIN airline a ON f.airline_code = a.airline_code"
-                     + "JOIN customer c ON r.customer_id = c.customer_id"
-                     + "WHERE YEAR(r.booking_date) = ? AND r.booking_status = 'Confirm'"
-                     + "GROUP BY a.airline_code, a.airline_name, c.customer_id, full_name, c.membership_status"
-                     + "ORDER BY a.airline_name, total_booking DESC, total+spend DESC";
+                     + "JOIN flight f ON r.flight = f.flight_code "
+                     + "JOIN airline a ON f.airline_code = a.airline_code "
+                     + "JOIN customer c ON r.customer_id = c.customer_id "
+                     + "WHERE YEAR(r.booking_date) = ? AND r.booking_status = 'Confirm' "
+                     + "GROUP BY a.airline_code, a.airline_name, c.customer_id, full_name, c.membership_status "
+                     + "ORDER BY a.airline_name, total_booking DESC, total+spend DESC ";
         List<ValueCustomerRow> list = new ArrayList<>(); 
         try(Connection conn = DBConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)){
@@ -74,5 +70,22 @@ public class ReportDAO{
                 }
             }      
         return list;       
+    }
+
+    public List<Integer> getReportYears() throws SQLException{
+        List<Integer> years = new ArrayList<>();
+        String sql = "SELECT DISTINCT YEAR(booking_date) AS booking_year "
+                     + "FROM reservation "
+                     + "WHERE booking_status = 'Confirmed' "
+                     + "ORDER BY booking_year DESC ";
+        try(Connection conn = DBConnection.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)){
+                ResultSet rs = pstmt.executeQuery();{
+                    while(rs.next()){
+                        years.add(rs.getInt("booking_year"));
+                    }
+                }
+        return years;
+            }
     }
 }

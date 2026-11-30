@@ -4,19 +4,55 @@
     <title>Reservation Management</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <h1>Reservation Management</h1>
+     <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
 
-    <ul style="list-style: none">
-        <li><a href="record_reservation.html">Record Flight</a></li>
-        <li><a href="update_reservation.jsp">Update Flight</a></li>
-        <li><a href="delete_reservation.jsp">Delete Flight</a></li>
-        <li><a href="view_reservation.jsp">View Flight</a></li>
-    </ul>
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
 
-    <form action="index.html">
-        <button type="submit">Back to Main Menu</button><br>
-    </form>
+    <div class = "record-management">
+        <h2 class="page-title">Reservation Management</h2>
+
+        <div class="action-grid" two-col>
+            <a href="record_reservation.html" class="action-card">
+                <i class="fa-solid fa-calendar"></i>
+                <h3>Record Reservation</h3>
+                <p>Add a new reservation</p>
+            </a>
+            <a href="update_reservation.jsp" class="action-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>Update Reservation</h3>
+                <p>Update the reservation of the customer</p>
+            </a>
+            <a href="delete_reservation.jsp" class="action-card">
+                <i class="fa-solid fa-calendar-xmark"></i>
+                <h3>Delete Reservation</h3>
+                <p>Remove a reservation</p>
+            </a>
+            <a href="view_reservation.jsp" class="action-card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h3>View Reservation</h3>
+                <p>List of all reservations</p>
+            </a>
+        </div>
+
+        <div class="form-actions">
+            <form action="index.html" class="back-form">
+                <button type="submit" class="back-btn">Back to Main Menu</button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

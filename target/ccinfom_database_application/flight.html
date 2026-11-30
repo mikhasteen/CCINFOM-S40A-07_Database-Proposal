@@ -4,17 +4,55 @@
     <title>Flight Management</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <ul style="list-style: none">
-        <li><a href="record_flight.html">Record Flight</a></li>
-        <li><a href="update_flight.jsp">Update Flight</a></li>
-        <li><a href="delete_flight.jsp">Delete Flight</a></li>
-        <li><a href="view_flight.jsp">View Flight</a></li>
-    </ul>
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i>Flight Booking</h2>
+        </div>
 
-    <form action="index.html">
-        <button type="submit">Back to Main Menu</button><br>
-    </form>
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
+
+    <div class = "record-management">
+        <h2 class="page-title">Flight Management</h2>
+
+        <div class="action-grid" two-col>
+            <a href="record_flight.html" class="action-card">
+                <i class="fa-solid fa-plane-circle-check"></i>
+                <h3>Record Flight</h3>
+                <p>Add a new flight record.</p>
+            </a>
+            <a href="update_flight.jsp" class="action-card">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h3>Update Flight</h3>
+                <p>Update either, arrival or status.</p>
+            </a>
+            <a href="delete_flight.jsp" class="action-card">
+                <i class="fa-solid fa-plane-circle-xmark"></i>
+                <h3>Delete Flight</h3>
+                <p>Remove a flight record.</p>
+            </a>
+            <a href="view_flight.jsp" class="action-card">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>View Flights</h3>
+                <p>List of flights by filtering status.</p>
+            </a>
+        </div>
+
+        <div class="form-actions">
+            <form action="index.html" class="back-form">
+                <button type="submit" class="back-btn">Back to Main Menu</button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

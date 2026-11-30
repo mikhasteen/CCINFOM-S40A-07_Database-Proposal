@@ -24,6 +24,7 @@
             <a href="reservation.html">Reservation</a>
             <a href="flight.html">Flight</a>
             <a href="airline.html">Airline</a>
+            <a href="reports.html">Report</a>
         </div>
     </header>
 
@@ -63,7 +64,7 @@
     %>
 
     <div class="customer-management">
-        <h2 class="page-title"><% report_title %></h2>
+        <h2 class="page-title"><%= report_title %></h2>
 
         <%
             if(!comment.isEmpty()){
@@ -89,6 +90,8 @@
         <%
                 String current_airline = "";
                 int rank = 0;
+                int position = 0;
+                int previous_total = 0;
 
                 for(int i = 0; i < rows.size(); i++){
                     ValueCustomerRow r = rows.get(i);
@@ -100,17 +103,22 @@
 
                     if(!airline.equals(current_airline)){
                         current_airline = airline;
+                        position=1;
                         rank = 1;
                     }
                     else{
-                        rank++;
+                        position++;
+                        if(r.gettotal_bookings() != previous_total){
+                            rank = position;
+                        }
                     }
+                    previous_total = r.gettotal_bookings();
             %>
                         <tr>
-                            <td><%= airline %></td>
-                            <td><%= rank %></td>
-                            <td><%= Customer %></td>
-                            <td><%= Total Booking %></td>
+                            <td><%= r.getairline_name() %></td>
+                            <td><%= r.getrank() %></td>
+                            <td><%= r.getcustomer_name() %></td>
+                            <td><%= r.gettotal_bookings() %></td>
                         </tr>
             <%
                     }

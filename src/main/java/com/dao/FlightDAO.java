@@ -1,6 +1,5 @@
 package com.dao;
 
-import com.model.Customer;
 import com.model.Flight;
 import com.util.DBConnection;
 
