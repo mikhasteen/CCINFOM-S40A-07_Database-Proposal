@@ -82,40 +82,63 @@
                 <div class="table-wrap">
                     <table>
                         <tr>
-                            <th>Airline</th>
                             <th>Rank</th>
                             <th>Customer</th>
                             <th>Total Booking</th>
                         </tr> 
         <%
-                String current_airline = "";
-                int rank = 0;
-                int position = 0;
-                int previous_total = 0;
+                // Sort in descending
+                for(int i = 0; i < rows.size() - 1; i++)
+                {
+                    for(int j = 0; j < rows.size()-i-1; j++)
+                    {
+                        if(rows.get(j).gettotal_bookings() < rows.get(j+1).gettotal_bookings())
+                        {
+                            ValueCustomerRow temp = rows.get(j);
+                            rows.set(j, rows.get(j+1));
+                            rows.set(j+1, temp);
+                        }
+                    }
+                }
+
+                int lowest_bookings = rows.get(rows.size()-1).gettotal_bookings();
+                int highest_bookings = rows.get(0).gettotal_bookings();
+
+                int[] bookings = new int[highest_bookings];
+
+                int bookings_num = highest_bookings;
+                for(int i = 0; i < bookings.length; i++)
+                {
+                    bookings[i] = bookings_num;
+                    bookings_num--;
+                }
+
+                for(int i=0; i < bookings.length; i++)
+                    System.out.println(bookings[i]);
+
+
+                int[] ranks = new int[highest_bookings];
+
+                for(int i = 0; i < ranks.length; i++)
+                {
+                    ranks[i] = i+1;
+                }
+
 
                 for(int i = 0; i < rows.size(); i++){
                     ValueCustomerRow r = rows.get(i);
 
-                    String airline = r.getairline_name();
-                    if(airline == null){
-                        airline = "";
+                    int index = -1;
+
+                    for(int k = 0; k < bookings.length && index == -1; k++)
+                    {
+                        if(r.gettotal_bookings() == bookings[k])
+                            index = k;
                     }
 
-                    if(!airline.equals(current_airline)){
-                        current_airline = airline;
-                        position=1;
-                        rank = 1;
-                    }
-                    else{
-                        position++;
-                        if(r.gettotal_bookings() != previous_total){
-                            rank = position;
-                        }
-                    }
-                    previous_total = r.gettotal_bookings();
+                    r.setrank(ranks[index]);
             %>
                         <tr>
-                            <td><%= r.getairline_name() %></td>
                             <td><%= r.getrank() %></td>
                             <td><%= r.getcustomer_name() %></td>
                             <td><%= r.gettotal_bookings() %></td>

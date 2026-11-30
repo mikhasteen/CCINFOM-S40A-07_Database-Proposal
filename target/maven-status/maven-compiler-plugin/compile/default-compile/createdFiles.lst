@@ -9,7 +9,9 @@ com\model\FlightOccupancy.class
 com\util\CountryCode.class
 com\util\FormatUtil.class
 com\dao\FlightOccupancyDAO.class
+com\dao\AirlineDAO.class
 com\model\Airline.class
 com\dao\FlightDAO.class
 com\model\Customer.class
 com\dao\CustomerDAO.class
+com\model\BookedFlightRow.class

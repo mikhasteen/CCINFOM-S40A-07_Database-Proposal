@@ -9,16 +9,19 @@ import java.util.*;
 public class ReportDAO{
 
     public List<ValueCustomerRow> getValueCustomerReport(int year) throws SQLException{
-        String sql = "SELECT a.airline_code, a.airline_name, c.customer_id," 
-                     + "CONCAT(c.first_name, '' c.middle_name, '' c.last_name) AS full_name c.membership_status, COUNT(*) AS total_booking,"
-                     + "SUM(r.cost) AS total_spent"
-                     + "FROM reservation r"
-                     + "JOIN flight f ON r.flight = f.flight_code "
-                     + "JOIN airline a ON f.airline_code = a.airline_code "
-                     + "JOIN customer c ON r.customer_id = c.customer_id "
-                     + "WHERE YEAR(r.booking_date) = ? AND r.booking_status = 'Confirm' "
-                     + "GROUP BY a.airline_code, a.airline_name, c.customer_id, full_name, c.membership_status "
-                     + "ORDER BY a.airline_name, total_booking DESC, total+spend DESC ";
+
+        String sql = """
+                     SELECT c.customer_id, c.membership_status, COUNT(*) AS total_bookings, SUM(r.cost) AS total_spent,
+                    c.first_name, c.middle_name, c.last_name
+                    FROM customer c 
+                    JOIN reservation r ON c.customer_id = r.customer_id 
+                    JOIN flight f ON f.flight_code = r.flight_code 
+                    JOIN airline a ON a.airline_code = f.airline_code 
+                    WHERE YEAR(r.booking_date) = ? AND r.booking_status = 'Confirmed'
+                    GROUP BY c.customer_id, c.membership_status
+                    ORDER BY total_bookings DESC, total_spent DESC 
+                     """;
+
         List<ValueCustomerRow> list = new ArrayList<>(); 
         try(Connection conn = DBConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)){
@@ -32,12 +35,10 @@ public class ReportDAO{
 
                     while(rs.next()){
                         ValueCustomerRow row = new ValueCustomerRow();
-                        row.setairline_code(rs.getString("airline_code"));
-                        row.setairline_name(rs.getString("airline_name"));
                         row.setcustomer_id(rs.getInt("customer_id"));
                         row.setmembership_status(rs.getString("membership_status"));
                         row.settotal_bookings(rs.getInt("total_bookings"));
-                        row.settotal_spent(rs.getBigDecimal("total_spend"));
+                        row.settotal_spent(rs.getBigDecimal("total_spent"));
 
                         String first = rs.getString("first_name");
                         String middle = rs.getString("middle_name");
@@ -46,24 +47,27 @@ public class ReportDAO{
 
                         if(middle != null && !middle.isEmpty()){
                             name = first + " " + middle + " " + last;
+                        } else if(middle == null || middle.isEmpty()){
+                            name = first + " " + last;
                         }
+
                         row.setcustomer_name(name);
 
-                        int count = row.gettotal_bookings();
-                        if(!row.getairline_code().equals(previous_airline)){
-                            position = 1;
-                            rank = 1;
-                        }
-                        else{
-                            position = position + 1;
-                            if(count != previous_count){
-                                rank = position; 
-                            }
-                        }
-                        row.setrank(rank);
+                        // int count = row.gettotal_bookings();
+                        // // if(!row.getairline_code().equals(previous_airline)){
+                        // //     position = 1;
+                        // //     rank = 1;
+                        // // }
+                        // // else{
+                        // //     position = position + 1;
+                        // //     if(count != previous_count){
+                        // //         rank = position; 
+                        // //     }
+                        // // }
+                        // row.setrank(rank);
 
-                        previous_airline = row.getairline_code();
-                        previous_count = count;
+                        // previous_airline = row.getairline_code();
+                        // previous_count = count;
 
                         list.add(row);
                     }
