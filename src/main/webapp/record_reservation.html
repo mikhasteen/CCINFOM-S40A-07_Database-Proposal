@@ -78,17 +78,12 @@
     const result = params.get("result");
 
     const message ={
-        success: "Customer recorded successfully",
+        success: "Reservation recorded successfully",
         missing: "Plese fill in all required fields",
-        phone: "Invalid phone number",
-        email: "Invalid email format",
-        passport: "Invalid passport number",
-        membership: "Invalid membership status",
-        birthday: "Invalid birthday",
-        dup_email: "This email already exist",
-        dup_phone: "This phone number already exist",
-        dup_passport: "This passport number already exist",
-        dup: "This record already exists",
+        customer_not_found: "Customer not found",
+        flight_closed: "Flight not found",
+        flight_full: "There is no more available seats",
+        seat_taken: "That seat is already taken",
         failed: "Could not save the customer"
     };
 
@@ -101,8 +96,13 @@
 
         if(result == "success"){
             const id = params.get("id");
+            const cost = params.get("cost");
+
             if(id && /^[0-9]+$/.test(id)){
-                text = text + " (ID " + id + ")";
+                text = text + " (Booking " + id + ")";
+            }
+            if(cost && /^[0-9]+\.[0-9]{2}$/.test(cost)){
+                text = text + ", total cost " + cost;
             }
             toast.classList.add("success");
         }
@@ -117,7 +117,7 @@
             toast.classList.remove("show");
         }, 4000);
 
-        history.replaceState(null, " ", "record_customer.html");
+        history.replaceState(null, " ", "record_reservation.html");
     }
 </script>
 </body>

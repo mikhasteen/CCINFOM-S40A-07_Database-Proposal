@@ -60,14 +60,14 @@
                             %>
                         </select>
                 </div>
-                </div>
+            </div>
 
-                <div class="form-actions">
-                    <a href="customer.html" class="form-btn secondary">Back</a>
-                    <button type="submit" class="form-btn">Delete Customer</button>
-                </div>
-
-                <div id="toast" class="toast"></div>
+           <div class="form-actions">
+                <a href="customer.html" class="form-btn secondary">Back</a>
+                <button type="submit" class="form-btn">Delete Customer</button>
+            </div>
+        </form>
+            <div id="toast" class="toast"></div>
     <script>
         const params = new URLSearchParams(window.location.search);
         const result = params.get("result");

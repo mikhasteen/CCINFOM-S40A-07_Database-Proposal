@@ -12,14 +12,17 @@
     String var_booking_status = request.getParameter("booking_status");
 
     int code = -5;
-    int booking_number  0;
+    int booking_number = 0;
     String result = "";
 
     try{
         if (var_booking_number != null && var_seat_code != null
                     && var_travel_class != null && var_booking_status != null) {
+                
+                Reservation r = new Reservation();
+                booking_number = Integer.parseInt(var_booking_number.trim());
 
-                r.setbooking_number(Integer.parseInt(var_booking_number.trim()));
+                r.setbooking_number(booking_number);
                 r.setseat_code(var_seat_code);
                 r.settravel_class(var_travel_class);
                 r.setpayment_status(var_payment_status);
@@ -35,7 +38,7 @@
     }
 
     if(code == 1){
-        result = "success"
+        result = "success";
     }
     else if(code == -1){
         result = "not_found";
