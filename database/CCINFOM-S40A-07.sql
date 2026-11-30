@@ -124,15 +124,15 @@ CREATE TABLE FLIGHT (
 LOCK TABLES FLIGHT WRITE;
 /*!40000 ALTER TABLE FLIGHT DISABLE KEYS */;
 INSERT INTO FLIGHT VALUES ('PR-8709', 'PR', 'MNL', 'DGT', '2026-12-10 8:30:00', '2026-12-10 10:00:00', 2100, 'Scheduled', DEFAULT),
-                          ('5J-7150', '5J', 'BCD', 'PPS', '2026-12-12 9:30:00', '2026-12-12 12:30:00', 3800, 'Completed', DEFAULT),
+                          ('5J-7150', '5J', 'BCD', 'PPS', '2026-11-12 9:30:00', '2026-11-12 12:30:00', 3800, 'Completed', DEFAULT),
                           ('Z2-2305', 'Z2', 'DVO', 'ZAM', '2026-12-14 10:30:00', '2026-12-14 11:40:00', 2600, 'Delayed', DEFAULT),
                           ('PR-9817', 'PR', 'MNL', 'CEB', '2026-12-15 11:45:00', '2026-12-15 12:05:00', 1900, 'Delayed', DEFAULT),
-                          ('5J-1734', '5J', 'DRP', 'DVO', '2026-12-17 12:15:00', '2026-12-17 15:50:00', 4000, 'Completed', DEFAULT),
+                          ('5J-1734', '5J', 'DRP', 'DVO', '2026-11-17 12:15:00', '2026-11-17 15:50:00', 4000, 'Completed', DEFAULT),
                           ('Z2-2271', 'Z2', 'DGT', 'CGY', '2026-12-20 13:30:00', '2026-12-20 16:20:00', 3800, 'Scheduled', DEFAULT),
                           ('Z2-5185', 'Z2', 'MNL', 'ILO', '2026-12-20 14:45:00', '2026-12-20 15:00:00', 2000, 'Cancelled', DEFAULT),
                           ('PR-3145', 'PR', 'MNL', 'DRP', '2026-12-27 15:00:00', '2026-12-27 16:10:00', 1800, 'Scheduled', DEFAULT),
                           ('5J-5072', '5J', 'ILO', 'TAC', '2027-01-11 16:30:00', '2027-01-11 17:55:00', 2500, 'Delayed', DEFAULT),
-                          ('Z2-0208', 'Z2', 'MNL', 'BCD', '2027-01-13 17:15:00', '2027-01-13 18:30:00', 2400, 'Completed', DEFAULT);
+                          ('Z2-0208', 'Z2', 'MNL', 'BCD', '2026-01-13 17:15:00', '2026-01-13 18:30:00', 2400, 'Completed', DEFAULT);
 /*!40000 ALTER TABLE FLIGHT ENABLE KEYS */;
 UNLOCK TABLES;
 

@@ -6,6 +6,7 @@ import com.util.DBConnection;
 
 import java.sql.*;
 import java.util.*;
+import java.time.*;
 
 public class FlightDAO{
     
@@ -128,12 +129,18 @@ public class FlightDAO{
     {
         List<Flight> list = new ArrayList<>();
 
-        String sql = "SELECT * FROM FLIGHT WHERE departure BETWEEN ? AND ? AND status = 'Completed'";
+        YearMonth month = YearMonth.parse(month_year);
+
+        LocalDateTime start = month.atDay(1).atStartOfDay();
+        LocalDateTime end = month.plusMonths(1).atDay(1).atStartOfDay();
+
+
+        String sql = "SELECT * FROM FLIGHT WHERE departure >= ? AND departure < ? AND status = 'Completed'";
 
         try(Connection conn = DBConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)){
-                pstmt.setString(1, month_year + "-01 00:00:00");
-                pstmt.setString(2, month_year + "-31 23:59:59");
+                pstmt.setTimestamp(1, Timestamp.valueOf(start));
+                pstmt.setTimestamp(2, Timestamp.valueOf(end));
 
                 try(ResultSet rs = pstmt.executeQuery()){
                     while(rs.next()){

@@ -22,3 +22,162 @@
     </form>
 </body>
 </html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Record Flight</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class = "header">
+        <div class = "left-navbar">
+            <h2><i class="fa-solid fa-plane"></i> Flight Booking</h2>
+        </div>
+
+        <div class = "right-navbar">
+            <a href="customer.html">Customer</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="flight.html">Flight</a>
+            <a href="airline.html">Airline</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </header>
+
+    <div class = "background">
+        <img src="images/plane_background.png" alt="Plane Flying">
+    </div>
+
+    <div class="record-management">
+        <h2 class="page-title">Record Flight</h2>
+
+        <form action="record_customer_processing.jsp" method="post" class="form-card">
+            <div class="form-grid">
+            <div class="form-group full">
+                <label for="flight_code">FlightCode</label>
+                <input type="text" id="flight_code" name="flight_code" pattern="[A-Z]{2}-[0-9]{4}" maxlength="7" placeholder="AB-1234" required>
+            </div>
+
+            <div class="form-group">
+                <label for="origin">Origin</label>
+                <input type="text" pattern="[A-Z]{3}" maxlength="3" id="origin" name="origin" placeholder="MNL" required><br>
+            </div>
+
+            <div class="form-group">
+                <label for="customer_last_name">Last Name</label>
+                <input type="text" id="customer_last_name" name="customer_last_name" required>
+            </div>
+
+            <div class="form-group full">
+                <label for="phone_number">Phone Number</label>
+                <div class="phone-row">
+                    <select id="country_code" name="country_code" required>
+                        <option value ="" disabled selected> -- Country Code -- </option>
+                        <option value = "+63">Philippines (+63)</option>
+                        <option value = "+1">United States (+1)</option>
+                        <option value = "+91">India (+91)</option>
+                        <option value = "+86">China (+86)</option>
+                        <option value = "+44">United Kingdom (+44)</option>
+                        <option value = "+46">Sweden (+46)</option>
+                    </select>
+                    <input  type="tel" id="phone_number" name="phone_number" minlength="7" maxlength="12"
+                                    pattern="[0-9]{7,12}" placeholder="9171234567" required>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="sample@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="passport_number">Passport Number</label>
+                <input type="text" maxlength="9" id="passport_number" name="passport_number" required pattern="[A-Z0-9]{6,9}" placeholder="P0123456A">
+            </div>
+
+            <div class="form-group">
+                <label for="nationality">Nationality</label>
+                <input type="text" id="nationality" name="nationality" required> 
+            </div>
+
+            <div class="form-group">
+                <label for="birthday">Birthday</label>
+                <input type="date" id="birthday" name="birthday" required>
+            </div>
+
+            <div class="form-group">
+                <label for="membership_status">Membership Status</label>
+                <select id="membership_status" name="membership_status" required>
+                    <option value ="" disabled selected> -- Option -- </option>
+                    <option value="Regular">Regular</option>
+                    <option value="Silver">Silver</option>
+                    <option value="Gold">Gold</option>
+                    <option value="Platinum">Platinum</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="customer.html" class="form-btn secondary">Back</a>
+            <button type="submit" class="form-btn">Record Customer</button>
+        </div>
+    </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result");
+
+    const message ={
+        success: "Customer recorded successfully",
+        missing: "Plese fill in all required fields",
+        phone: "Invalid phone number",
+        email: "Invalid email format",
+        passport: "Invalid passport number",
+        membership: "Invalid membership status",
+        birthday: "Invalid birthday",
+        dup_email: "This email already exist",
+        dup_phone: "This phone number already exist",
+        dup_passport: "This passport number already exist",
+        dup: "This record already exists",
+        failed: "Could not save the customer"
+    };
+
+    if(result){
+        const toast = document.getElementById("toast");
+        let text = message[result];
+        if(!text){
+            text = "Something went wrong";
+        }
+
+        if(result == "success"){
+            const id = params.get("id");
+            if(id && /^[0-9]+$/.test(id)){
+                text = text + " (ID " + id + ")";
+            }
+            toast.classList.add("success");
+        }
+        else{
+            toast.classList.add("error");
+        }
+
+        toast.textContent = text;
+        toast.classList.add("show");
+
+        setTimeout(function(){
+            toast.classList.remove("show");
+        }, 4000);
+
+        history.replaceState(null, " ", "record_customer.html");
+    }
+</script>
+
+</body>
+</html>

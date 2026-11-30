@@ -74,9 +74,13 @@
                 </tr>
     <%
             }
-        }
     %>
         </table>
+
+            <h3>Total Successful Flights: <%= flight.size() %></h3>
+    <%
+        }
+    %>
 
     <form action="flight.html">
         <button type="submit">Back to Flight Management</button><br>
