@@ -59,7 +59,7 @@
         }
     %>
 
-    <div class="customer-management">
+    <div class="reports-management">
         <h2 class="page-title"><%= report_title %></h2>
 
         <%

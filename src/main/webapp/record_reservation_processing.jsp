@@ -4,7 +4,7 @@
 <%
     request.setCharacterEncoding("UTF-8");
 
-    int result = -5;
+    int code = -5;
     Reservation r = new Reservation();
     String result="";
 
@@ -32,7 +32,7 @@
     }
 
     if(code == 1){
-        result = "success"
+        result = "success";
     }
     else if(code == -1){
         result = "customer_not_found";
@@ -54,10 +54,10 @@
     }
 
     if(code == 1){
-        String cost = String.format("%.2f", r.getcost())
-        response.sendRedirect("record_reservation.jsp?result=success&id=" + booking_number + "&cost=" + cost);
+        String cost = String.format(java.util.Locale.US, "%.2f", r.getcost());
+        response.sendRedirect("record_reservation.html?result=success&id=" + r.getbooking_number() + "&cost=" + cost);
     }
     else{
-        response.sendRedirect("record_reservation.jsp?result=" + result);
+        response.sendRedirect("record_reservation.html?result=" + result);
     }
 %>
