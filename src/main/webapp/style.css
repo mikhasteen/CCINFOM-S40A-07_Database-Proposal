@@ -217,7 +217,7 @@ header{
     color: #e6f1fb;
 }
 
-.record-management, .update-management, .delete-management, .view-management{
+.record-management, .update-management, .delete-management, .view-management, .reports-management{
     padding: 7rem 5% 3rem;
     min-height: 100vh;
 }
