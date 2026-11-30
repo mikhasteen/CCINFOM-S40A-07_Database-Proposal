@@ -354,14 +354,14 @@ public class ReservationDAO {
         return u;
     }
 
-    // Test: Expected values assume the original 29 dummy reservations are in the table.
+    // Test. Expected values assume the original 34 dummy reservations are in the table.
     public static void main(String[] args) throws Exception {
-         ReservationDAO dao = new ReservationDAO();
+        ReservationDAO dao = new ReservationDAO();
 
-        System.out.println("All:      " + dao.getAllReservations().size() + " (expected 29)");
-        System.out.println("Paid:     " + dao.getReservationsByPaymentStatus("Paid").size() + " (expected 19)");
-        System.out.println("Pending:  " + dao.getReservationsByPaymentStatus("Pending").size() + " (expected 6)");
-        System.out.println("Refunded: " + dao.getReservationsByPaymentStatus("Refunded").size() + " (expected 4)");
+        System.out.println("All:      " + dao.getAllReservations().size() + " (expected 34)");
+        System.out.println("Paid:     " + dao.getReservationsByPaymentStatus("Paid").size() + " (expected 22)");
+        System.out.println("Pending:  " + dao.getReservationsByPaymentStatus("Pending").size() + " (expected 7)");
+        System.out.println("Refunded: " + dao.getReservationsByPaymentStatus("Refunded").size() + " (expected 5)");
 
         // add a booking
         Reservation r = new Reservation();
@@ -412,6 +412,6 @@ public class ReservationDAO {
         System.out.println("Delete:       " + dao.deleteReservation(r.getbooking_number()) + " (expected true)");
         System.out.println("Delete again: " + dao.deleteReservation(r.getbooking_number()) + " (expected false)");
 
-        System.out.println("Rows after cleanup: " + dao.getAllReservations().size() + " (expected 29)");
+        System.out.println("Rows after cleanup: " + dao.getAllReservations().size() + " (expected 34)");
     }
 }
