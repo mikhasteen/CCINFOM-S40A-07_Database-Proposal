@@ -1,17 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Update Airline</title>
-</head>
-<body>
-  <h1>Update Airline</h1>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.dao.AirlineDAO" %>
+<%@ page import="com.model.Airline" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.sql.*" %>
 
-  <form action="update_airline_processing.jsp" method="post">
-    <p>
-      <label for="airline_code">Target Airline Code (to update):</label><br>
-      <input type="text" id="airline_code" name="airline_code" maxlength="10" required>
-    </p><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <title>Update Airline</title>
@@ -39,14 +33,35 @@
         <img src="images/plane_background.png" alt="Plane Flying">
     </div>
 
+    <%
+        List<Airline> airlines = new ArrayList<>();
+        try {
+            airlines = new AirlineDAO().getAllAirlines();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    %>
+
     <div class="update-management">
         <h2 class="page-title">Update Airline</h2>
 
         <form action="update_airline_processing.jsp" method="post" class="form-card">
             <div class="form-grid">
                 <div class="form-group full">
-                    <label for="airline_code">Target Airline Code</label>
-                    <input type="text" id="airline_code" name="airline_code" maxlength="10" placeholder="PR" required>
+                    <label for="airline_code">Target Airline</label>
+                    <select id="airline_code" name="airline_code" required>
+                        <option value="" disabled selected>-- Select Airline --</option>
+                        <%
+                            for (int i = 0; i < airlines.size(); i++) {
+                                Airline a = airlines.get(i);
+                        %>
+                            <option value="<%= a.airline_code %>">
+                                <%= a.airline_code %> - <%= a.airline_name %> (<%= a.status %>)
+                            </option>
+                        <%
+                            }
+                        %>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -128,48 +143,8 @@
                 toast.classList.remove("show");
             }, 4000);
 
-            history.replaceState(null, " ", "update_airline.html");
+            history.replaceState(null, " ", "update_airline.jsp");
         }
     </script>
-</body>
-</html>
-
-    <p>
-      <label for="airline_name">Airline Name:</label><br>
-      <input type="text" id="airline_name" name="airline_name" maxlength="100" required>
-    </p>
-
-    <p>
-      <label for="continent">Continent:</label><br>
-      <input type="text" id="continent" name="continent" maxlength="50" required>
-    </p>
-
-    <p>
-      <label for="contact_no">Contact No.:</label><br>
-      <input type="text" id="contact_no" name="contact_no" maxlength="20" required>
-    </p>
-
-    <p>
-      <label for="support_email">Support Email:</label><br>
-      <input type="email" id="support_email" name="support_email" maxlength="100" required>
-    </p>
-
-    <p>
-      <label for="fleet_size">Fleet Size (Optional):</label><br>
-      <input type="number" id="fleet_size" name="fleet_size" min="0" step="1">
-    </p>
-
-    <p>
-      <label for="status">Status:</label><br>
-      <select id="status" name="status" required>
-        <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
-      </select>
-    </p>
-
-    <button type="submit">Update Airline</button>
-  </form>
-
-  <p><a href="airline.html">Back to Airline Menu</a></p>
 </body>
 </html>
