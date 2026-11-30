@@ -110,5 +110,11 @@
             }
     %>
                 </table>
+                </div>
+                <div class="form-actions">
+            <a href="reports.html" class="form-btn secondary">Back</a>
+            <a href="flight_occupancy_report.jsp" class="form-btn">Change Month</a>
+        </div>
+    </div>
 </body>
 </html>
