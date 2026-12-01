@@ -64,10 +64,14 @@
     <div class="reports-management">
         <h2 class="page-title"><%= report_title %></h2>
 
-        <%
+                <%
             if(error != null){
         %>
-                <p>No flights departing in this month.</p>
+                <p class="empty-message"><%= error %></p>
+        <%
+            } else if(flights.isEmpty()){
+        %>
+                <p class="empty-message">No flights departing in this month.</p>
         <%
             } else {
         %>
@@ -85,7 +89,7 @@
                 for (FlightOccupancy rt : routes) {
     %>
                     <tr>
-                        <td><%= rt.getorigin() %> &rarr; <%= rt.getdestination() %></td>
+                       <td><%= rt.getorigin() %> &rarr; <%= rt.getdestination() %></td>
                         <td>Route total (<%= rt.getflight_count() %> flight<%= rt.getflight_count() == 1 ? "" : "s" %>)</td>
                         <td></td>
                         <td><%= rt.getcapacity() %></td>
@@ -109,11 +113,13 @@
                         }
                     }
                 }
-            }
     %>
-                </table>
+                    </table>
                 </div>
-                <div class="form-actions">
+        <%
+            }
+        %>
+        <div class="form-actions">
             <a href="reports.html" class="form-btn secondary">Back</a>
             <a href="flight_occupancy_report.jsp" class="form-btn">Change Month</a>
         </div>

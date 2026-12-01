@@ -2,7 +2,7 @@
 <%@ page import="java.util.List, java.math.BigDecimal, java.text.NumberFormat, java.util.Locale" %>
 <%@ page import="com.dao.ReportDAO, com.model.RevenueSummary" %>
 <%
-    String travelClass = request.getParameter("travelClass");
+    String travelClass = request.getParameter("travel_class");
     if (travelClass == null || travelClass.trim().isEmpty()) {
         travelClass = "View All";
     } else {
