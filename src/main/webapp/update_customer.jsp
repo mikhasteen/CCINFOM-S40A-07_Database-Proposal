@@ -86,7 +86,7 @@
                 <input type="email" id="email" name="email" placeholder="sample@example.com">
             </div>
 
-            <div class="form-group">
+            <div class="form-group full">
                 <label for="membership_status">Membership Status (leave blank to keep current)</label>
                 <select id="membership_status" name="membership_status">
                     <option value ="" disabled selected> -- Option -- </option>
